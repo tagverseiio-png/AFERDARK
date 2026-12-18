@@ -37,12 +37,14 @@ import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
 export function CreatorProfileClient({ username }: { username: string }) {
   const {
+    viewMode,
     followedUsernames,
     toggleFollow,
     subscribedCreatorUsernames,
     openSubscriptionModal,
     pushToast,
   } = useAfterdark();
+  const isMobileView = viewMode === "mobile";
 
   const creator =
     CREATORS.find((c) => c.username === username) ?? CREATORS[0];
@@ -76,9 +78,19 @@ export function CreatorProfileClient({ username }: { username: string }) {
   );
 
   return (
-    <div className="grid gap-6 xl:grid-cols-12 items-start">
-      {/* Main Profile Column (Screenshots 7-9) */}
-      <div className="xl:col-span-8 surface-card rounded-2xl overflow-hidden">
+    <div
+      className={cn(
+        "items-start",
+        isMobileView ? "flex flex-col gap-5" : "grid gap-6 xl:grid-cols-12"
+      )}
+    >
+      {/* Main Profile Column */}
+      <div
+        className={cn(
+          "surface-card rounded-2xl overflow-hidden w-full",
+          !isMobileView && "xl:col-span-8"
+        )}
+      >
         <EditorialMedia
           variant={creator.artVariant}
           className="h-44 sm:h-52 w-full"
@@ -223,8 +235,13 @@ export function CreatorProfileClient({ username }: { username: string }) {
           </div>
         </div>
 
-        {/* Underline Tabs (scrollable on mobile, 5-col grid on sm+) */}
-        <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-5 border-y border-[var(--border-subtle)] text-[11px] font-bold uppercase tracking-wider">
+        {/* Underline Tabs */}
+        <div
+          className={cn(
+            "flex overflow-x-auto no-scrollbar border-y border-[var(--border-subtle)] text-[11px] font-bold uppercase tracking-wider",
+            !isMobileView && "sm:grid sm:grid-cols-5"
+          )}
+        >
           {(
             [
               { id: "POSTS", label: `Posts (${creatorPosts.length})` },
@@ -409,8 +426,8 @@ export function CreatorProfileClient({ username }: { username: string }) {
         </div>
       </div>
 
-      {/* Right Profile Utility Rail (Screenshots 7-9) */}
-      <aside className="xl:col-span-4 space-y-4">
+      {/* Right Profile Utility Rail */}
+      <aside className={cn("space-y-4 w-full", !isMobileView && "xl:col-span-4")}>
         <div className="relative">
           <input
             type="text"

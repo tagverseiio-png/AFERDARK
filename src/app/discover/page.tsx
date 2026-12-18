@@ -35,12 +35,14 @@ import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
 export default function DiscoverPage() {
   const {
+    viewMode,
     followedUsernames,
     toggleFollow,
     savedPostIds,
     toggleSave,
     openSubscriptionModal,
   } = useAfterdark();
+  const isMobileView = viewMode === "mobile";
 
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
@@ -219,7 +221,11 @@ export default function DiscoverPage() {
           </span>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`grid gap-3 ${
+            isMobileView ? "grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"
+          }`}
+        >
           {FEED_POSTS.map((post) => {
             const saved = savedPostIds.includes(post.id);
             return (
@@ -299,13 +305,21 @@ export default function DiscoverPage() {
         </h2>
 
         {previewSkeleton ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`grid gap-4 ${
+              isMobileView ? "grid-cols-1" : "sm:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
             {[1, 2, 3].map((n) => (
               <SkeletonCard key={n} />
             ))}
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`grid gap-4 ${
+              isMobileView ? "grid-cols-1" : "sm:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
             {filteredCreators.map((creator) => {
               const isFollowing = followedUsernames.includes(creator.username);
               return (

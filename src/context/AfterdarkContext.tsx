@@ -16,6 +16,7 @@ export type PaletteId =
   | "obsidian-gold"
   | "dark-amethyst"
   | "crimson-desire";
+export type ViewMode = "mobile" | "desktop";
 
 export interface PaletteMeta {
   id: PaletteId;
@@ -53,43 +54,75 @@ export const PALETTE_OPTIONS: PaletteMeta[] = [
 
 const THEME_KEY = "afterdark-theme";
 const PALETTE_KEY = "afterdark-palette";
-const APPEARANCE_EVENT = "afterdark-appearance-change";
+const VIEW_MODE_KEY = "afterdark-view-mode";
 
-function subscribeAppearance(callback: () => void) {
-  if (typeof window === "undefined") return () => {};
-  window.addEventListener("storage", callback);
-  window.addEventListener(APPEARANCE_EVENT, callback);
+const appearanceStore: {
+  initialized: boolean;
+  theme: ThemeMode;
+  palette: PaletteId;
+  viewMode: ViewMode;
+} = {
+  initialized: false,
+  theme: "dark",
+  palette: "midnight-seduction",
+  viewMode: "desktop",
+};
+
+const appearanceListeners = new Set<() => void>();
+
+function emitAppearanceChange() {
+  appearanceListeners.forEach((listener) => listener());
+}
+
+function subscribeAppearance(listener: () => void) {
+  appearanceListeners.add(listener);
   return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(APPEARANCE_EVENT, callback);
+    appearanceListeners.delete(listener);
   };
 }
 
-function getThemeSnapshot(): ThemeMode {
-  try {
-    const val = window.localStorage.getItem(THEME_KEY);
-    if (val === "dark" || val === "light") return val;
-  } catch {
-    // Ignore storage read errors
-  }
-  return "dark";
-}
+export function hydrateAppearanceFromStorage() {
+  if (appearanceStore.initialized || typeof window === "undefined") return;
+  appearanceStore.initialized = true;
+  let changed = false;
 
-function getPaletteSnapshot(): PaletteId {
   try {
-    const val = window.localStorage.getItem(PALETTE_KEY);
+    const savedTheme = window.localStorage.getItem(THEME_KEY);
     if (
-      val === "midnight-seduction" ||
-      val === "obsidian-gold" ||
-      val === "dark-amethyst" ||
-      val === "crimson-desire"
+      (savedTheme === "dark" || savedTheme === "light") &&
+      savedTheme !== appearanceStore.theme
     ) {
-      return val;
+      appearanceStore.theme = savedTheme;
+      changed = true;
+    }
+
+    const savedPalette = window.localStorage.getItem(PALETTE_KEY);
+    if (
+      (savedPalette === "midnight-seduction" ||
+        savedPalette === "obsidian-gold" ||
+        savedPalette === "dark-amethyst" ||
+        savedPalette === "crimson-desire") &&
+      savedPalette !== appearanceStore.palette
+    ) {
+      appearanceStore.palette = savedPalette;
+      changed = true;
+    }
+
+    const savedView = window.localStorage.getItem(VIEW_MODE_KEY);
+    if (
+      (savedView === "mobile" || savedView === "desktop") &&
+      savedView !== appearanceStore.viewMode
+    ) {
+      appearanceStore.viewMode = savedView;
+      changed = true;
     }
   } catch {
     // Ignore storage read errors
   }
-  return "midnight-seduction";
+
+  if (changed) {
+    emitAppearanceChange();
+  }
 }
 
 export interface ToastMessage {
@@ -109,6 +142,8 @@ interface AfterdarkContextValue {
   toggleTheme: () => void;
   palette: PaletteId;
   setPalette: (palette: PaletteId) => void;
+  viewMode: ViewMode;
+  setViewMode: (mode: ViewMode) => void;
   role: UserRole;
   setRole: (role: UserRole) => void;
   ageConfirmed: boolean;
@@ -134,13 +169,18 @@ const AfterdarkContext = createContext<AfterdarkContextValue | null>(null);
 export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore<ThemeMode>(
     subscribeAppearance,
-    getThemeSnapshot,
+    () => appearanceStore.theme,
     () => "dark"
   );
   const palette = useSyncExternalStore<PaletteId>(
     subscribeAppearance,
-    getPaletteSnapshot,
+    () => appearanceStore.palette,
     () => "midnight-seduction"
+  );
+  const viewMode = useSyncExternalStore<ViewMode>(
+    subscribeAppearance,
+    () => appearanceStore.viewMode,
+    () => "desktop"
   );
 
   const [role, setRole] = useState<UserRole>("SUBSCRIBER");
@@ -180,9 +220,10 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
 
   const setTheme = useCallback(
     (mode: ThemeMode) => {
+      appearanceStore.theme = mode;
+      emitAppearanceChange();
       try {
         window.localStorage.setItem(THEME_KEY, mode);
-        window.dispatchEvent(new Event(APPEARANCE_EVENT));
       } catch {
         // Ignore storage write errors
       }
@@ -198,9 +239,10 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
 
   const setPalette = useCallback(
     (nextPalette: PaletteId) => {
+      appearanceStore.palette = nextPalette;
+      emitAppearanceChange();
       try {
         window.localStorage.setItem(PALETTE_KEY, nextPalette);
-        window.dispatchEvent(new Event(APPEARANCE_EVENT));
       } catch {
         // Ignore storage write errors
       }
@@ -208,6 +250,22 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
       if (meta) {
         pushToast(`Palette: ${meta.name}`, meta.mood);
       }
+    },
+    [pushToast]
+  );
+
+  const setViewMode = useCallback(
+    (mode: ViewMode) => {
+      appearanceStore.viewMode = mode;
+      emitAppearanceChange();
+      try {
+        window.localStorage.setItem(VIEW_MODE_KEY, mode);
+      } catch {
+        // Ignore storage write errors
+      }
+      pushToast(
+        mode === "mobile" ? "Switched to Mobile View" : "Switched to Desktop View"
+      );
     },
     [pushToast]
   );
@@ -285,6 +343,8 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
         toggleTheme,
         palette,
         setPalette,
+        viewMode,
+        setViewMode,
         role,
         setRole,
         ageConfirmed,

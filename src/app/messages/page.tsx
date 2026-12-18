@@ -22,7 +22,8 @@ import {
 } from "@/components/ui/Primitives";
 
 export default function MessagesPage() {
-  const { pushToast } = useAfterdark();
+  const { viewMode, pushToast } = useAfterdark();
+  const isMobileView = viewMode === "mobile";
   const [threads, setThreads] = useState(MESSAGE_THREADS);
   const [boxTab, setBoxTab] = useState<"INBOX" | "REQUESTS">("INBOX");
   const [activeId, setActiveId] = useState(MESSAGE_THREADS[0].id);
@@ -72,12 +73,26 @@ export default function MessagesPage() {
   };
 
   return (
-    <div className="surface-card rounded-2xl overflow-hidden grid lg:grid-cols-12 h-[calc(100dvh-10rem)] min-h-[520px] lg:h-[640px]">
-      {/* Left Conversations List (Mobile: visible when mobilePane === "LIST") */}
+    <div
+      className={cn(
+        "surface-card rounded-2xl overflow-hidden",
+        isMobileView
+          ? "flex flex-col h-[calc(100dvh-10rem)] min-h-[520px]"
+          : "grid lg:grid-cols-12 h-[calc(100dvh-10rem)] min-h-[520px] lg:h-[640px]"
+      )}
+    >
+      {/* Left Conversations List */}
       <div
         className={cn(
-          "lg:col-span-4 lg:border-r border-[var(--border-subtle)] flex-col min-h-0",
-          mobilePane === "LIST" ? "flex" : "hidden lg:flex"
+          "flex-col min-h-0",
+          isMobileView
+            ? mobilePane === "LIST"
+              ? "flex flex-1"
+              : "hidden"
+            : cn(
+                "lg:col-span-4 lg:border-r border-[var(--border-subtle)]",
+                mobilePane === "LIST" ? "flex" : "hidden lg:flex"
+              )
         )}
       >
         <div className="px-4 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between shrink-0">
@@ -184,11 +199,18 @@ export default function MessagesPage() {
         </div>
       </div>
 
-      {/* Right Chat Thread (Mobile: full-pane when mobilePane === "CHAT") */}
+      {/* Right Chat Thread */}
       <div
         className={cn(
-          "lg:col-span-8 flex-col justify-between bg-[var(--bg-canvas)]/45 min-h-0",
-          mobilePane === "CHAT" ? "flex" : "hidden lg:flex"
+          "flex-col justify-between bg-[var(--bg-canvas)]/45 min-h-0",
+          isMobileView
+            ? mobilePane === "CHAT"
+              ? "flex flex-1"
+              : "hidden"
+            : cn(
+                "lg:col-span-8",
+                mobilePane === "CHAT" ? "flex" : "hidden lg:flex"
+              )
         )}
       >
         {activeThread && (
@@ -199,7 +221,10 @@ export default function MessagesPage() {
                   type="button"
                   aria-label="Back to conversations"
                   onClick={() => setMobilePane("LIST")}
-                  className="lg:hidden p-1.5 rounded-full hover:bg-[var(--bg-elevated)] text-[var(--ink-primary)] cursor-pointer shrink-0"
+                  className={cn(
+                    "p-1.5 rounded-full hover:bg-[var(--bg-elevated)] text-[var(--ink-primary)] cursor-pointer shrink-0",
+                    !isMobileView && "lg:hidden"
+                  )}
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>

@@ -12,8 +12,14 @@ type ListKey = "Fans" | "Following" | "Purchased" | "Restricted" | "Blocked";
 type StatusFilter = "All" | "Active" | "Expired" | "Restricted" | "Blocked";
 
 export default function CollectionsPage() {
-  const { followedUsernames, savedPostIds, subscribedCreatorUsernames, pushToast } =
-    useAfterdark();
+  const {
+    viewMode,
+    followedUsernames,
+    savedPostIds,
+    subscribedCreatorUsernames,
+    pushToast,
+  } = useAfterdark();
+  const isMobileView = viewMode === "mobile";
 
   const [leftTab, setLeftTab] = useState<"LISTS" | "BOOKMARKS">("LISTS");
   const [selectedList, setSelectedList] = useState<ListKey>("Following");
@@ -58,12 +64,24 @@ export default function CollectionsPage() {
   );
 
   return (
-    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden grid lg:grid-cols-12 min-h-[540px] lg:min-h-[620px]">
+    <div
+      className={cn(
+        "rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden min-h-[540px]",
+        isMobileView ? "flex flex-col" : "grid lg:grid-cols-12 lg:min-h-[620px]"
+      )}
+    >
       {/* Middle Pane: Collections & Lists */}
       <div
         className={cn(
-          "lg:col-span-4 lg:border-r border-[var(--border-subtle)] flex-col",
-          mobilePane === "LISTS" ? "flex" : "hidden lg:flex"
+          "flex-col",
+          isMobileView
+            ? mobilePane === "LISTS"
+              ? "flex flex-1"
+              : "hidden"
+            : cn(
+                "lg:col-span-4 lg:border-r border-[var(--border-subtle)]",
+                mobilePane === "LISTS" ? "flex" : "hidden lg:flex"
+              )
         )}
       >
         <div className="px-4 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
@@ -157,7 +175,12 @@ export default function CollectionsPage() {
                     {item.emptyLabel}
                   </p>
                 </div>
-                <span className="lg:hidden text-xs text-[var(--color-primary)]">
+                <span
+                  className={cn(
+                    "text-xs text-[var(--color-primary)]",
+                    !isMobileView && "lg:hidden"
+                  )}
+                >
                   Open →
                 </span>
               </button>
@@ -169,8 +192,15 @@ export default function CollectionsPage() {
       {/* Right Pane: Selected List Users / Bookmarked Posts */}
       <div
         className={cn(
-          "lg:col-span-8 flex-col bg-[var(--bg-canvas)]/40",
-          mobilePane === "DETAIL" ? "flex" : "hidden lg:flex"
+          "flex-col bg-[var(--bg-canvas)]/40",
+          isMobileView
+            ? mobilePane === "DETAIL"
+              ? "flex flex-1"
+              : "hidden"
+            : cn(
+                "lg:col-span-8",
+                mobilePane === "DETAIL" ? "flex" : "hidden lg:flex"
+              )
         )}
       >
         <div className="px-4 sm:px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
@@ -179,7 +209,10 @@ export default function CollectionsPage() {
               type="button"
               aria-label="Back to lists"
               onClick={() => setMobilePane("LISTS")}
-              className="lg:hidden p-1.5 rounded-full hover:bg-[var(--bg-elevated)] text-[var(--ink-primary)] cursor-pointer"
+              className={cn(
+                "p-1.5 rounded-full hover:bg-[var(--bg-elevated)] text-[var(--ink-primary)] cursor-pointer",
+                !isMobileView && "lg:hidden"
+              )}
             >
               <ArrowLeft className="h-4 w-4" />
             </button>

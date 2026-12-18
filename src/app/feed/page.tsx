@@ -14,6 +14,7 @@ import {
   MessageCircle,
   MoreHorizontal,
   Play,
+  Plus,
   Sparkles,
   Type,
   Volume2,
@@ -36,6 +37,7 @@ import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
 export default function FeedPage() {
   const {
+    viewMode,
     likedPostIds,
     toggleLike,
     savedPostIds,
@@ -44,6 +46,7 @@ export default function FeedPage() {
     openSubscriptionModal,
     pushToast,
   } = useAfterdark();
+  const isMobileView = viewMode === "mobile";
 
   const [kindFilter, setKindFilter] = useState<"ALL" | MediaKind>("ALL");
   const [inlineDraft, setInlineDraft] = useState("");
@@ -67,8 +70,60 @@ export default function FeedPage() {
 
   return (
     <div className="space-y-4">
-      {/* Top Sticky Header + Inline Compose (Screenshot 1) */}
-      <div className="surface-card rounded-2xl overflow-hidden">
+      {/* Instagram-style Mobile Stories / Live Creator Rings */}
+      {isMobileView && (
+        <section
+          aria-label="Creator stories and live circles"
+          className="-mx-3 px-3 pb-2.5 border-b border-[var(--border-subtle)] flex items-center gap-3.5 overflow-x-auto no-scrollbar"
+        >
+          <Link
+            href="/compose"
+            className="flex flex-col items-center gap-1.5 shrink-0"
+          >
+            <div className="relative flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-[var(--color-primary)] bg-[var(--bg-card)] text-[var(--ink-primary)]">
+              <Plus className="h-5 w-5 text-[var(--color-primary)]" />
+            </div>
+            <span className="text-[11px] text-[var(--ink-secondary)]">
+              Your Post
+            </span>
+          </Link>
+
+          {CREATORS.map((creator) => (
+            <Link
+              key={`story-${creator.id}`}
+              href={creator.isLive ? "/live" : `/creator/${creator.username}`}
+              className="flex flex-col items-center gap-1.5 shrink-0 max-w-[66px]"
+            >
+              <div
+                className={`rounded-full p-[2px] ${
+                  creator.isLive
+                    ? "bg-gradient-to-tr from-[var(--color-primary)] to-[var(--color-accent)]"
+                    : "bg-[var(--border-strong)]"
+                }`}
+              >
+                <div className="rounded-full bg-[var(--bg-canvas)] p-[2px]">
+                  <Avatar
+                    name={creator.displayName}
+                    artVariant={creator.artVariant}
+                    size="md"
+                    isLive={creator.isLive}
+                  />
+                </div>
+              </div>
+              <span className="text-[11px] text-[var(--ink-primary)] truncate w-full text-center">
+                {creator.displayName.split(" ")[0]}
+              </span>
+            </Link>
+          ))}
+        </section>
+      )}
+
+      {/* Top Sticky Header + Inline Compose (Desktop View) */}
+      <div
+        className={`surface-card rounded-2xl overflow-hidden ${
+          isMobileView ? "hidden" : ""
+        }`}
+      >
         <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
           <h1 className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
             Home
@@ -149,8 +204,8 @@ export default function FeedPage() {
         )}
       </div>
 
-      {/* Mobile & Tablet Horizontal Creator Suggestions (visible < xl) */}
-      <section className="xl:hidden space-y-2.5">
+      {/* Mobile & Tablet Horizontal Creator Suggestions */}
+      <section className={`${isMobileView ? "block" : "xl:hidden"} space-y-2.5`}>
         <div className="flex items-center justify-between px-0.5">
           <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
             Suggested Creators
@@ -224,7 +279,11 @@ export default function FeedPage() {
           return (
             <article
               key={post.id}
-              className="surface-card rounded-2xl overflow-hidden"
+              className={`surface-card overflow-hidden ${
+                isMobileView
+                  ? "-mx-3 rounded-none border-x-0"
+                  : "rounded-2xl"
+              }`}
             >
               <div className="flex items-start sm:items-center justify-between gap-2 px-3.5 sm:px-4 py-3.5">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">

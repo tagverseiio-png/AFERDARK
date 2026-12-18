@@ -15,7 +15,8 @@ import { useAfterdark } from "@/context/AfterdarkContext";
 import { Badge, Button } from "@/components/ui/Primitives";
 
 export default function BillingPage() {
-  const { pushToast } = useAfterdark();
+  const { viewMode, pushToast } = useAfterdark();
+  const isMobileView = viewMode === "mobile";
   const [city, setCity] = useState("Chennai");
   const [stateName, setStateName] = useState("Tamil Nadu");
   const [method, setMethod] = useState<"UPI" | "CARD" | "NETBANKING">("UPI");
@@ -23,9 +24,19 @@ export default function BillingPage() {
   const [walletCredits, setWalletCredits] = useState(0);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 items-start">
-      {/* Center Billing Form (Screenshot 6) */}
-      <div className="lg:col-span-8 surface-card rounded-2xl overflow-hidden">
+    <div
+      className={
+        isMobileView
+          ? "flex flex-col gap-5"
+          : "grid gap-6 lg:grid-cols-12 items-start"
+      }
+    >
+      {/* Center Billing Form */}
+      <div
+        className={`surface-card rounded-2xl overflow-hidden ${
+          !isMobileView ? "lg:col-span-8" : ""
+        }`}
+      >
         <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
@@ -172,8 +183,8 @@ export default function BillingPage() {
         </div>
       </div>
 
-      {/* Right Wallet & Transactions Column (Screenshot 6) */}
-      <div className="lg:col-span-4 space-y-4">
+      {/* Right Wallet & Transactions Column */}
+      <div className={`${!isMobileView ? "lg:col-span-4" : ""} space-y-4`}>
         <div className="surface-card rounded-2xl p-5 space-y-4">
           <div>
             <p className="font-editorial text-4xl text-[var(--ink-primary)] tabular-nums">

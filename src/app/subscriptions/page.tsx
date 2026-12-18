@@ -25,7 +25,9 @@ import {
 import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
 export default function SubscriptionsPage() {
-  const { savedPostIds, openSubscriptionModal, pushToast } = useAfterdark();
+  const { viewMode, savedPostIds, openSubscriptionModal, pushToast } =
+    useAfterdark();
+  const isMobileView = viewMode === "mobile";
   const [subscriptions, setSubscriptions] = useState(ACTIVE_SUBSCRIPTIONS);
   const [cancelTargetId, setCancelTargetId] = useState<string | null>(null);
 
@@ -98,7 +100,9 @@ export default function SubscriptionsPage() {
         </div>
       ))}
 
-      <section className="grid gap-4 md:grid-cols-2">
+      <section
+        className={`grid gap-4 ${isMobileView ? "grid-cols-1" : "md:grid-cols-2"}`}
+      >
         {subscriptions.map((sub) => {
           const creator = CREATORS.find(
             (c) => c.username === sub.creatorUsername
@@ -199,7 +203,9 @@ export default function SubscriptionsPage() {
           </h2>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div
+          className={`grid gap-4 ${isMobileView ? "grid-cols-1" : "sm:grid-cols-2"}`}
+        >
           {savedPosts.map((post) => (
             <Link
               key={post.id}
