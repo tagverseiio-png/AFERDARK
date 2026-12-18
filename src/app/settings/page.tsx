@@ -41,7 +41,7 @@ export default function SettingsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
         <div className="flex items-center gap-3">
           <Link
-            href="/feed"
+            href="/"
             aria-label="Back to Home"
             className="p-1.5 rounded-full hover:bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
           >
@@ -383,7 +383,7 @@ export default function SettingsPage() {
       </section>
 
       <div className="flex justify-end">
-        <Link href="/feed">
+        <Link href="/">
           <Button variant="gold">Done · Back to Home</Button>
         </Link>
       </div>

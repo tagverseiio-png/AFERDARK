@@ -51,7 +51,7 @@ import { EditorialMedia } from "@/components/ui/EditorialMedia";
 import { Avatar, Badge, Button, VerifiedCrest, cn } from "@/components/ui/Primitives";
 
 const LEFT_NAV = [
-  { href: "/feed", label: "Home", icon: Home },
+  { href: "/", label: "Home", icon: Home },
   { href: "/discover", label: "Discover", icon: Compass },
   { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/messages", label: "Messages", icon: MessageSquare, badge: "2" },
@@ -243,7 +243,7 @@ function SuggestionsRail() {
       )}
 
       <div className="pt-2 border-t border-[var(--border-subtle)] flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[var(--ink-muted)]">
-        <Link href="/" className="hover:text-[var(--ink-primary)]">
+        <Link href="/welcome" className="hover:text-[var(--ink-primary)]">
           18+ Policy
         </Link>
         <span>·</span>
@@ -281,7 +281,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     hydrateAppearanceFromStorage();
   }, []);
 
-  const isPublicMarketing = pathname === "/" || pathname.startsWith("/auth");
+  const isPublicMarketing =
+    pathname.startsWith("/welcome") || pathname.startsWith("/auth");
   const isAdminRoute = pathname.startsWith("/admin");
   const isMobileView = viewMode === "mobile";
 
@@ -344,9 +345,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   {LEFT_NAV.map((item) => {
                     const Icon = item.icon;
                     const active =
-                      pathname === item.href ||
-                      (item.href.startsWith("/creator") &&
-                        pathname.startsWith("/creator"));
+                      item.href === "/"
+                        ? pathname === "/" || pathname === "/feed"
+                        : pathname === item.href ||
+                          (item.href.startsWith("/creator") &&
+                            pathname.startsWith("/creator"));
                     return (
                       <Link
                         key={item.href}
@@ -451,7 +454,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <Menu className="h-5 w-5" />
                   </button>
                   <Link
-                    href="/feed"
+                    href="/"
                     className="font-editorial text-xl tracking-[0.12em] text-[var(--ink-primary)] truncate"
                   >
                     AFTERDARK
@@ -515,7 +518,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     AD
                   </button>
                   <Link
-                    href="/feed"
+                    href="/"
                     className="font-editorial text-lg tracking-[0.12em] text-[var(--ink-primary)] truncate"
                   >
                     AFTERDARK
@@ -579,7 +582,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 glass-panel border-t border-[var(--border-subtle)] border-x-0 border-b-0 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-around"
             >
               {[
-                { href: "/feed", label: "Home", icon: Home },
+                { href: "/", label: "Home", icon: Home },
                 { href: "/discover", label: "Discover", icon: Compass },
                 { href: "/subscriptions", label: "Subscriptions", icon: Crown },
                 {
@@ -591,8 +594,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ].map((item) => {
                 const Icon = item.icon;
                 const active =
-                  pathname === item.href ||
-                  (item.href !== "/feed" && pathname.startsWith(item.href));
+                  item.href === "/"
+                    ? pathname === "/" || pathname === "/feed"
+                    : pathname === item.href || pathname.startsWith(item.href);
                 return (
                   <Link
                     key={item.href}
@@ -627,7 +631,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="lg:hidden fixed bottom-0 inset-x-0 z-30 glass-panel border-t border-[var(--border-subtle)] border-x-0 border-b-0 px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center justify-around"
             >
               {[
-                { href: "/feed", label: "Home", icon: Home },
+                { href: "/", label: "Home", icon: Home },
                 { href: "/discover", label: "Discover", icon: Compass },
                 { href: "/collections", label: "Lists", icon: Bookmark },
                 { href: "/messages", label: "Messages", icon: MessageSquare },
@@ -635,9 +639,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ].map((item) => {
                 const Icon = item.icon;
                 const active =
-                  pathname === item.href ||
-                  (item.href.startsWith("/creator") &&
-                    pathname.startsWith("/creator"));
+                  item.href === "/"
+                    ? pathname === "/" || pathname === "/feed"
+                    : pathname === item.href ||
+                      (item.href.startsWith("/creator") &&
+                        pathname.startsWith("/creator"));
                 return (
                   <Link
                     key={item.href}
