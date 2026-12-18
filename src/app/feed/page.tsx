@@ -4,13 +4,18 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Bookmark,
+  CalendarClock,
   Flag,
   Heart,
+  Image as ImageIcon,
+  ListChecks,
   Lock,
   Maximize2,
   MessageCircle,
+  MoreHorizontal,
   Play,
   Sparkles,
+  Type,
   Volume2,
 } from "lucide-react";
 import {
@@ -24,7 +29,6 @@ import {
   Avatar,
   Badge,
   Button,
-  DevSampleBanner,
   ModalShell,
   VerifiedCrest,
 } from "@/components/ui/Primitives";
@@ -42,6 +46,7 @@ export default function FeedPage() {
   } = useAfterdark();
 
   const [kindFilter, setKindFilter] = useState<"ALL" | MediaKind>("ALL");
+  const [inlineDraft, setInlineDraft] = useState("");
   const [viewerPost, setViewerPost] = useState<FeedPost | null>(null);
   const [reportPost, setReportPost] = useState<FeedPost | null>(null);
   const [tipPost, setTipPost] = useState<FeedPost | null>(null);
@@ -61,43 +66,155 @@ export default function FeedPage() {
   };
 
   return (
-    <div className="space-y-7 max-w-4xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div className="mb-2">
-            <DevSampleBanner label="Content Publishing & Access UI" />
-          </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl text-white">
-            Editorial Feed
+    <div className="space-y-4">
+      {/* Top Sticky Header + Inline Compose (Screenshot 1) */}
+      <div className="surface-card rounded-2xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between">
+          <h1 className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
+            Home
           </h1>
-          <p className="mt-1 text-sm text-[#969696]">
-            Multi-format creator dispatches with tier-gated previews and
-            full-screen viewing.
-          </p>
+          <Link
+            href="/studio"
+            className="text-xs text-[var(--color-primary)] hover:underline"
+          >
+            Creator Studio
+          </Link>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {(["ALL", "IMAGE", "VIDEO", "REEL", "AUDIO", "TEXT"] as const).map(
-            (kind) => (
-              <button
-                key={kind}
-                type="button"
-                onClick={() => setKindFilter(kind)}
-                className={`rounded-full px-3.5 py-1.5 text-xs border cursor-pointer transition-colors ${
-                  kindFilter === kind
-                    ? "border-[#C6A66B] bg-[#C6A66B] text-[#080808] font-medium"
-                    : "border-white/10 bg-[#141414] text-[#969696] hover:text-white"
-                }`}
+        <div className="p-4 space-y-3">
+          <div className="flex items-start gap-3">
+            <textarea
+              rows={2}
+              value={inlineDraft}
+              onChange={(e) => setInlineDraft(e.target.value)}
+              placeholder="Compose new post…"
+              className="w-full resize-none bg-transparent text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+            />
+          </div>
+          <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
+            <div className="flex items-center gap-3 text-[var(--ink-secondary)]">
+              <Link href="/compose" title="Add Media" className="hover:text-[var(--color-primary)]">
+                <ImageIcon className="h-4 w-4" />
+              </Link>
+              <Link href="/compose" title="Schedule" className="hover:text-[var(--color-primary)]">
+                <CalendarClock className="h-4 w-4" />
+              </Link>
+              <Link href="/compose" title="Poll" className="hover:text-[var(--color-primary)]">
+                <ListChecks className="h-4 w-4" />
+              </Link>
+              <Link href="/compose" title="Text Formatting" className="hover:text-[var(--color-primary)]">
+                <Type className="h-4 w-4" />
+              </Link>
+            </div>
+
+            {inlineDraft.trim() ? (
+              <Button
+                variant="gold"
+                size="sm"
+                onClick={() => {
+                  pushToast("Post Staged (UI Preview)", inlineDraft.trim());
+                  setInlineDraft("");
+                }}
               >
-                {kind === "ALL" ? "All Formats" : kind}
-              </button>
-            )
-          )}
+                Post
+              </Button>
+            ) : (
+              <Link href="/compose">
+                <Button variant="outline-gold" size="sm">
+                  Full Composer
+                </Button>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Posts Stack */}
-      <div className="space-y-6">
+      {/* Filter Pills (horizontal scroll on mobile) */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        {(["ALL", "IMAGE", "VIDEO", "REEL", "AUDIO", "TEXT"] as const).map(
+          (kind) => (
+            <button
+              key={kind}
+              type="button"
+              onClick={() => setKindFilter(kind)}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                kindFilter === kind
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              }`}
+            >
+              {kind === "ALL" ? "All" : kind}
+            </button>
+          )
+        )}
+      </div>
+
+      {/* Mobile & Tablet Horizontal Creator Suggestions (visible < xl) */}
+      <section className="xl:hidden space-y-2.5">
+        <div className="flex items-center justify-between px-0.5">
+          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
+            Suggested Creators
+          </span>
+          <Link
+            href="/discover"
+            className="text-xs font-medium text-[var(--color-primary)]"
+          >
+            Discover all →
+          </Link>
+        </div>
+        <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3 sm:mx-0 sm:px-0">
+          {CREATORS.slice(0, 4).map((creator) => (
+            <div
+              key={`mob-sug-${creator.id}`}
+              className="w-64 shrink-0 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)]"
+            >
+              <Link href={`/creator/${creator.username}`} className="block">
+                <EditorialMedia variant={creator.artVariant} className="h-24">
+                  <div className="absolute top-2 left-2">
+                    <span className="rounded-md bg-[#100B12]/75 border border-[#F1B9CB]/25 px-2 py-0.5 text-[10px] font-medium text-[#F1B9CB]">
+                      From {formatInr(creator.tiers[0].priceInr)}
+                    </span>
+                  </div>
+                </EditorialMedia>
+              </Link>
+              <div className="px-3 pb-3 -mt-6 relative z-10 flex items-end gap-2.5">
+                <div className="rounded-full bg-[var(--bg-card)] p-0.5">
+                  <Avatar
+                    name={creator.displayName}
+                    artVariant={creator.artVariant}
+                    size="sm"
+                    isLive={creator.isLive}
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1">
+                    <Link
+                      href={`/creator/${creator.username}`}
+                      className="text-xs font-semibold text-[var(--ink-primary)] truncate"
+                    >
+                      {creator.displayName}
+                    </Link>
+                    {creator.verified && <VerifiedCrest />}
+                  </div>
+                  <p className="text-[11px] text-[var(--ink-secondary)] truncate">
+                    @{creator.username}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openSubscriptionModal(creator)}
+                  className="rounded-full bg-[var(--color-primary)] px-2.5 py-1 text-[10px] font-semibold text-white shrink-0 cursor-pointer"
+                >
+                  Join
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Feed Cards */}
+      <div className="space-y-4">
         {posts.map((post) => {
           const unlocked = isPostUnlocked(post);
           const liked = likedPostIds.includes(post.id);
@@ -107,34 +224,32 @@ export default function FeedPage() {
           return (
             <article
               key={post.id}
-              className="surface-card rounded-3xl overflow-hidden"
+              className="surface-card rounded-2xl overflow-hidden"
             >
-              {/* Post Header */}
-              <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-white/[0.06]">
-                <div className="flex items-center gap-3">
+              <div className="flex items-start sm:items-center justify-between gap-2 px-3.5 sm:px-4 py-3.5">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <Avatar
                     name={post.creatorName}
                     artVariant={post.creatorArt}
                     verified={post.creatorVerified}
                   />
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <Link
                         href={`/creator/${post.creatorUsername}`}
-                        className="font-medium text-sm text-white hover:text-[#C6A66B] transition-colors"
+                        className="font-semibold text-sm text-[var(--ink-primary)] hover:text-[var(--color-primary)] transition-colors truncate"
                       >
                         {post.creatorName}
                       </Link>
                       {post.creatorVerified && <VerifiedCrest />}
                     </div>
-                    <p className="text-xs text-[#969696]">
-                      @{post.creatorUsername} · {post.creatorCity} ·{" "}
-                      {post.publishedAt}
+                    <p className="text-xs text-[var(--ink-secondary)] truncate">
+                      @{post.creatorUsername} · {post.creatorCity} · {post.publishedAt}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--ink-muted)] shrink-0">
                   <Badge
                     variant={
                       post.accessLevel === "PUBLIC"
@@ -143,48 +258,55 @@ export default function FeedPage() {
                         ? "emerald"
                         : "gold"
                     }
+                    className="hidden sm:inline-flex"
                   >
                     {post.accessLevel === "PUBLIC"
                       ? "Public"
                       : post.accessLevel === "FOLLOWERS"
                       ? "Followers"
                       : unlocked
-                      ? `${post.requiredTierName} Unlocked`
+                      ? `${post.requiredTierName}`
                       : `${post.requiredTierName} · ₹${post.requiredPriceInr}`}
                   </Badge>
                   <button
                     type="button"
-                    aria-label="Report content"
+                    aria-label="Report or options"
                     onClick={() => setReportPost(post)}
-                    className="p-2 text-[#969696] hover:text-white cursor-pointer"
+                    className="p-1.5 rounded-full hover:bg-[var(--bg-elevated)] text-[var(--ink-secondary)] cursor-pointer"
                   >
-                    <Flag className="h-4 w-4" />
+                    <MoreHorizontal className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Media Frame */}
+              <div className="px-4 pb-3 space-y-1.5">
+                <h2 className="font-editorial text-2xl text-[var(--ink-primary)]">
+                  {post.title}
+                </h2>
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {post.caption}
+                </p>
+              </div>
+
               <div className="relative">
                 <EditorialMedia
                   variant={post.artVariant}
                   blurred={!unlocked}
-                  className={`${post.aspectClass ?? "aspect-video"} w-full max-h-[520px]`}
+                  className={`${post.aspectClass ?? "aspect-video"} w-full max-h-[480px]`}
                   sublabel={`${post.mediaKind}${post.durationLabel ? ` · ${post.durationLabel}` : ""}`}
-                  label={unlocked ? post.title : undefined}
                 >
-                  {/* Media Type Indicator */}
                   {unlocked && (
-                    <div className="absolute top-4 right-4 flex items-center gap-2">
+                    <div className="absolute top-3.5 right-3.5 flex items-center gap-2">
                       {post.mediaKind === "AUDIO" && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 border border-white/15 px-3 py-1 text-xs text-white">
-                          <Volume2 className="h-3.5 w-3.5 text-[#C6A66B]" />
-                          Lossless Audio · {post.durationLabel}
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#100B12]/80 border border-[#F1B9CB]/25 px-3 py-1 text-xs text-white">
+                          <Volume2 className="h-3.5 w-3.5 text-[#F1B9CB]" />
+                          {post.durationLabel}
                         </span>
                       )}
                       {(post.mediaKind === "VIDEO" ||
                         post.mediaKind === "REEL") && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 border border-white/15 px-3 py-1 text-xs text-white">
-                          <Play className="h-3.5 w-3.5 text-[#C6A66B]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#100B12]/80 border border-[#F1B9CB]/25 px-3 py-1 text-xs text-white">
+                          <Play className="h-3.5 w-3.5 text-[#F1B9CB]" />
                           {post.durationLabel}
                         </span>
                       )}
@@ -192,21 +314,20 @@ export default function FeedPage() {
                         type="button"
                         onClick={() => setViewerPost(post)}
                         aria-label="Open full-screen viewer"
-                        className="flex h-9 w-9 items-center justify-center rounded-full bg-black/70 border border-white/15 text-white hover:border-[#C6A66B] cursor-pointer"
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-[#100B12]/80 border border-[#F1B9CB]/25 text-white hover:border-[#C02E62] cursor-pointer"
                       >
                         <Maximize2 className="h-4 w-4" />
                       </button>
                     </div>
                   )}
 
-                  {/* Audio Waveform Visual */}
                   {unlocked && post.mediaKind === "AUDIO" && (
                     <div className="absolute inset-x-8 top-1/2 -translate-y-1/2 flex items-center justify-center gap-1.5 pointer-events-none">
                       {[28, 52, 36, 74, 48, 86, 62, 42, 70, 50, 34, 60, 44].map(
                         (h, i) => (
                           <span
                             key={i}
-                            className="w-1.5 rounded-full bg-[#C6A66B]/70"
+                            className="w-1.5 rounded-full bg-[#F1B9CB]/75"
                             style={{ height: `${h}px` }}
                           />
                         )
@@ -214,29 +335,26 @@ export default function FeedPage() {
                     </div>
                   )}
 
-                  {/* Locked Overlay */}
                   {!unlocked && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/45 backdrop-blur-sm">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C6A66B]/50 bg-[#080808]/90 text-[#C6A66B] mb-3">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#100B12]/55 backdrop-blur-sm">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#F1B9CB]/40 bg-[#24101D] text-[#F1B9CB] mb-3">
                         <Lock className="h-5 w-5" />
                       </div>
                       <h3 className="font-editorial text-2xl text-white max-w-md">
                         {post.title}
                       </h3>
-                      <p className="mt-1.5 text-xs text-[#969696] max-w-sm">
-                        Exclusive to {post.requiredTierName} subscribers of{" "}
-                        {post.creatorName}. Signed media URLs unlock upon
-                        membership verification.
+                      <p className="mt-1.5 text-xs text-[#F1B9CB]/85 max-w-sm">
+                        Subscribe to {post.creatorName}’s {post.requiredTierName}{" "}
+                        tier to unlock signed media access.
                       </p>
                       {creator && (
                         <Button
                           variant="gold"
                           size="md"
-                          className="mt-5"
+                          className="mt-4"
                           onClick={() => openSubscriptionModal(creator)}
                         >
-                          Unlock with {post.requiredTierName} ·{" "}
-                          {formatInr(post.requiredPriceInr ?? 499)}/mo
+                          Unlock · {formatInr(post.requiredPriceInr ?? 499)}/mo
                         </Button>
                       )}
                     </div>
@@ -244,80 +362,68 @@ export default function FeedPage() {
                 </EditorialMedia>
               </div>
 
-              {/* Caption & Actions */}
-              <div className="p-5 space-y-4">
-                <div className="space-y-1.5">
-                  <h2 className="font-editorial text-2xl text-white">
-                    {post.title}
-                  </h2>
-                  <p className="text-sm leading-relaxed text-[#969696]">
-                    {post.caption}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white/[0.04] border border-white/[0.06] px-3 py-1 text-[11px] text-[#969696]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-3.5">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => toggleLike(post.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs border transition-colors cursor-pointer ${
-                        liked
-                          ? "border-[#C6A66B]/45 bg-[#C6A66B]/12 text-[#C6A66B]"
-                          : "border-white/10 text-[#969696] hover:text-white"
-                      }`}
-                    >
-                      <Heart
-                        className={`h-3.5 w-3.5 ${liked ? "fill-[#C6A66B]" : ""}`}
-                      />
-                      <span className="tabular-nums">
-                        {post.likes + (liked ? 1 : 0)}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setViewerPost(post)}
-                      className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs border border-white/10 text-[#969696] hover:text-white cursor-pointer"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      <span className="tabular-nums">{post.comments}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => toggleSave(post.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs border transition-colors cursor-pointer ${
-                        saved
-                          ? "border-[#C6A66B]/45 bg-[#C6A66B]/12 text-[#C6A66B]"
-                          : "border-white/10 text-[#969696] hover:text-white"
-                      }`}
-                    >
-                      <Bookmark
-                        className={`h-3.5 w-3.5 ${saved ? "fill-[#C6A66B]" : ""}`}
-                      />
-                      <span>{saved ? "Saved" : "Save"}</span>
-                    </button>
-                  </div>
-
-                  <Button
-                    variant="outline-gold"
-                    size="sm"
-                    onClick={() => setTipPost(post)}
+              {/* Action Bar */}
+              <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)]">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => toggleLike(post.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs border transition-colors cursor-pointer ${
+                      liked
+                        ? "border-[var(--color-primary)] bg-[var(--color-primary)]/14 text-[var(--color-primary)]"
+                        : "border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                    }`}
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Send Tip
-                  </Button>
+                    <Heart
+                      className={`h-3.5 w-3.5 ${liked ? "fill-[#C02E62]" : ""}`}
+                    />
+                    <span className="tabular-nums">
+                      {post.likes + (liked ? 1 : 0)}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setViewerPost(post)}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span className="tabular-nums">{post.comments}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setTipPost(post)}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                    <span>Send Tip</span>
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Report post"
+                    onClick={() => setReportPost(post)}
+                    className="p-2 rounded-full text-[var(--ink-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                  >
+                    <Flag className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleSave(post.id)}
+                    aria-label="Bookmark post"
+                    className={`p-2 rounded-full transition-colors cursor-pointer ${
+                      saved
+                        ? "text-[var(--color-primary)]"
+                        : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    }`}
+                  >
+                    <Bookmark
+                      className={`h-4 w-4 ${saved ? "fill-[#C02E62]" : ""}`}
+                    />
+                  </button>
                 </div>
               </div>
             </article>
@@ -325,7 +431,7 @@ export default function FeedPage() {
         })}
       </div>
 
-      {/* Full-Screen Content Viewer Modal */}
+      {/* Full-Screen Content Viewer */}
       <ModalShell
         open={Boolean(viewerPost)}
         onClose={() => setViewerPost(null)}
@@ -349,16 +455,18 @@ export default function FeedPage() {
             </div>
             <div className="md:col-span-5 flex flex-col justify-between gap-4">
               <div className="space-y-4">
-                <p className="text-sm leading-relaxed text-[#969696]">
+                <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
                   {viewerPost.caption}
                 </p>
-                <div className="border-t border-white/[0.08] pt-4 space-y-3">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#C6A66B]">
+                <div className="border-t border-[var(--border-subtle)] pt-4 space-y-3">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-primary)]">
                     Member Comments
                   </p>
-                  <div className="rounded-xl bg-[#0B0B0B] p-3 border border-white/[0.06] text-xs space-y-1">
-                    <p className="text-white font-medium">@rohan.sound</p>
-                    <p className="text-[#969696]">
+                  <div className="rounded-xl bg-[var(--bg-canvas)] p-3 border border-[var(--border-subtle)] text-xs space-y-1">
+                    <p className="text-[var(--ink-primary)] font-medium">
+                      @rohan.sound
+                    </p>
+                    <p className="text-[var(--ink-secondary)]">
                       The lighting discipline on this shoot is immaculate.
                     </p>
                   </div>
@@ -371,7 +479,7 @@ export default function FeedPage() {
                   value={commentInput}
                   onChange={(e) => setCommentInput(e.target.value)}
                   placeholder="Add an editorial note…"
-                  className="flex-1 rounded-full border border-white/10 bg-[#0B0B0B] px-4 py-2.5 text-xs text-white focus:border-[#C6A66B] focus:outline-none"
+                  className="flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-xs text-[var(--ink-primary)] focus:border-[var(--color-primary)] focus:outline-none"
                 />
                 <Button
                   variant="gold"
@@ -397,13 +505,13 @@ export default function FeedPage() {
         title="Send Permitted Tip"
         subtitle={
           tipPost
-            ? `Supporting ${tipPost.creatorName} · Transparent creator appreciation`
+            ? `Supporting ${tipPost.creatorName} · Transparent appreciation`
             : ""
         }
         maxWidth="max-w-md"
       >
         <div className="space-y-4">
-          <p className="text-xs text-[#969696] leading-relaxed">
+          <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
             Tips are voluntary appreciation for published work and do not imply
             guaranteed personal attention. Gateway settlement activates after
             payment-provider approval.
@@ -436,7 +544,7 @@ export default function FeedPage() {
         subtitle="Trust & Safety Review Queue"
         maxWidth="max-w-md"
       >
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {[
             "Non-consensual or policy violation",
             "Copyright / DMCA ownership complaint",
@@ -450,7 +558,7 @@ export default function FeedPage() {
                 pushToast("Report Queued for Moderator Review", reason);
                 setReportPost(null);
               }}
-              className="w-full text-left rounded-xl border border-white/10 bg-[#0B0B0B] px-4 py-3 text-xs text-white hover:border-[#C6A66B] transition-colors cursor-pointer"
+              className="w-full text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-xs text-[var(--ink-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer"
             >
               {reason}
             </button>

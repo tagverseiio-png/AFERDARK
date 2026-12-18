@@ -27,11 +27,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased dark`}
+      data-theme="dark"
+      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#080808] text-white">
+      <body className="min-h-full bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
         <AfterdarkProvider>
-          <Suspense fallback={<div className="min-h-screen bg-[#080808]" />}>
+          <Suspense
+            fallback={<div className="min-h-screen bg-[var(--bg-canvas)]" />}
+          >
             <AppShell>{children}</AppShell>
           </Suspense>
         </AfterdarkProvider>

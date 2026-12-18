@@ -9,7 +9,7 @@ export function cn(...parts: Array<string | false | null | undefined>): string {
 }
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "gold" | "ghost" | "surface" | "danger" | "outline-gold";
+  variant?: "gold" | "ghost" | "surface" | "danger" | "outline-gold" | "secondary";
   size?: "sm" | "md" | "lg";
 }
 
@@ -21,19 +21,22 @@ export function Button({
   ...props
 }: ButtonProps) {
   const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
-    gold: "bg-[#C6A66B] text-[#080808] font-semibold hover:bg-[#d3b67f] active:scale-[0.99] shadow-[0_0_24px_rgba(198,166,107,0.18)]",
+    gold: "bg-[var(--color-primary)] text-white font-semibold hover:bg-[var(--color-primary-hover)] active:scale-[0.99] shadow-[0_6px_22px_rgba(192,46,98,0.28)]",
+    secondary:
+      "bg-[var(--color-secondary)] text-[#FFF7FA] font-medium hover:opacity-90",
     "outline-gold":
-      "border border-[#C6A66B]/45 bg-[#C6A66B]/10 text-[#C6A66B] hover:bg-[#C6A66B]/18 hover:border-[#C6A66B]",
+      "border border-[var(--color-primary)]/50 bg-[var(--color-primary)]/10 text-[var(--color-primary)] hover:bg-[var(--color-primary)]/18 hover:border-[var(--color-primary)]",
     surface:
-      "bg-[#141414] text-white border border-white/10 hover:border-white/25 hover:bg-[#1B1B1B]",
-    ghost: "bg-transparent text-[#969696] hover:text-white hover:bg-white/[0.05]",
+      "bg-[var(--bg-card)] text-[var(--ink-primary)] border border-[var(--border-subtle)] hover:border-[var(--border-primary)] hover:bg-[var(--bg-elevated)]",
+    ghost:
+      "bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]",
     danger:
-      "bg-[#C25450]/15 text-[#F08A86] border border-[#C25450]/40 hover:bg-[#C25450]/25",
+      "bg-[#C02E62]/15 text-[#C02E62] border border-[#C02E62]/40 hover:bg-[#C02E62]/25",
   };
 
   const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {
     sm: "min-h-9 px-3.5 text-xs rounded-full",
-    md: "min-h-11 px-5 text-sm rounded-full",
+    md: "min-h-10 px-5 text-sm rounded-full",
     lg: "min-h-12 px-7 text-sm rounded-full",
   };
 
@@ -60,12 +63,16 @@ interface BadgeProps {
 
 export function Badge({ variant = "neutral", children, className }: BadgeProps) {
   const styles: Record<NonNullable<BadgeProps["variant"]>, string> = {
-    gold: "bg-[#C6A66B]/15 text-[#C6A66B] border border-[#C6A66B]/35",
-    neutral: "bg-white/[0.05] text-[#969696] border border-white/10",
-    live: "bg-[#C25450]/20 text-[#FF8C87] border border-[#C25450]/45",
-    emerald: "bg-[#3D9970]/15 text-[#6CD4A4] border border-[#3D9970]/35",
-    amber: "bg-[#D4A359]/15 text-[#E8BC78] border border-[#D4A359]/35",
-    danger: "bg-[#C25450]/15 text-[#F08A86] border border-[#C25450]/35",
+    gold: "bg-[var(--color-primary)]/16 text-[var(--color-primary)] border border-[var(--color-primary)]/35",
+    neutral:
+      "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] border border-[var(--border-subtle)]",
+    live: "bg-[#C02E62] text-white border border-[#F1B9CB]/40",
+    emerald:
+      "bg-[#3D9970]/16 text-[#3D9970] border border-[#3D9970]/35",
+    amber:
+      "bg-[#671E3C]/25 text-[var(--color-accent)] border border-[#671E3C]/50",
+    danger:
+      "bg-[#C02E62]/15 text-[#C02E62] border border-[#C02E62]/35",
   };
 
   return (
@@ -88,7 +95,7 @@ export function VerifiedCrest({ size = "sm" }: { size?: "sm" | "md" }) {
       title="Identity & 18+ Verified Creator"
       aria-label="Verified Creator"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-[#C6A66B] text-[#080808]",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-[#C02E62] text-white",
         dim
       )}
     >
@@ -98,13 +105,13 @@ export function VerifiedCrest({ size = "sm" }: { size?: "sm" | "md" }) {
 }
 
 const AVATAR_GRADIENTS: Record<ArtVariant, string> = {
-  "obsidian-gold": "from-[#2B2214] via-[#141414] to-[#C6A66B]/40",
-  "velvet-silhouette": "from-[#271821] via-[#141414] to-[#6E3B4E]/45",
-  "architectural-amber": "from-[#2E2216] via-[#141414] to-[#A67843]/45",
-  "monochrome-studio": "from-[#2B2B2B] via-[#141414] to-[#6E6E6E]/40",
-  "noir-emerald": "from-[#122620] via-[#141414] to-[#3B7A62]/45",
-  "crimson-dusk": "from-[#2D1517] via-[#141414] to-[#8C3B3E]/45",
-  "champagne-prism": "from-[#2B261C] via-[#141414] to-[#C6A66B]/50",
+  "obsidian-gold": "from-[#671E3C] via-[#24101D] to-[#C02E62]",
+  "velvet-silhouette": "from-[#4E1630] via-[#1B0D17] to-[#C02E62]",
+  "architectural-amber": "from-[#671E3C] via-[#24101D] to-[#F1B9CB]/70",
+  "monochrome-studio": "from-[#3E2434] via-[#1B0E17] to-[#96687D]",
+  "noir-emerald": "from-[#2D1A2B] via-[#140B16] to-[#671E3C]",
+  "crimson-dusk": "from-[#C02E62] via-[#671E3C] to-[#24101D]",
+  "champagne-prism": "from-[#671E3C] via-[#2E1324] to-[#C02E62]",
 };
 
 export function Avatar({
@@ -141,20 +148,20 @@ export function Avatar({
           "flex items-center justify-center rounded-full bg-gradient-to-br font-editorial font-semibold tracking-wider text-white border",
           AVATAR_GRADIENTS[artVariant],
           isLive
-            ? "border-[#C6A66B] ring-2 ring-[#C6A66B]/30"
-            : "border-white/15",
+            ? "border-[#C02E62] ring-2 ring-[#F1B9CB]/50"
+            : "border-[#F1B9CB]/30",
           sizes[size]
         )}
       >
         {initials}
       </div>
       {isLive && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#C6A66B] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-[#080808]">
+        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#C02E62] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">
           Live
         </span>
       )}
       {!isLive && verified && size !== "sm" && (
-        <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-[#080808] p-0.5">
+        <span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-[var(--bg-card)] p-0.5">
           <VerifiedCrest size="sm" />
         </span>
       )}
@@ -190,7 +197,7 @@ export function ModalShell({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-md p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#100B12]/80 backdrop-blur-md p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -198,30 +205,35 @@ export function ModalShell({
     >
       <div
         className={cn(
-          "w-full rounded-t-3xl sm:rounded-3xl bg-[#141414] border border-white/12 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col",
+          "w-full rounded-t-3xl sm:rounded-3xl bg-[var(--bg-card)] border border-[var(--border-strong)] shadow-2xl overflow-hidden max-h-[90dvh] flex flex-col text-[var(--ink-primary)]",
           maxWidth
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-6 py-5">
+        <div className="sm:hidden flex justify-center pt-2.5 pb-1">
+          <span className="h-1 w-10 rounded-full bg-[var(--border-strong)]" />
+        </div>
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-5 sm:px-6 py-4 sm:py-5">
           <div>
-            <h2 className="font-editorial text-2xl font-medium text-white">
+            <h2 className="font-editorial text-2xl font-medium text-[var(--ink-primary)]">
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-0.5 text-xs text-[#969696]">{subtitle}</p>
+              <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                {subtitle}
+              </p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#969696] hover:text-white hover:border-white/25 transition-colors cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-primary)] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="overflow-y-auto p-6">{children}</div>
+        <div className="overflow-y-auto p-5 sm:p-6">{children}</div>
       </div>
     </div>
   );
@@ -229,8 +241,8 @@ export function ModalShell({
 
 export function SkeletonCard() {
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-[#141414] p-4 space-y-4">
-      <div className="h-48 w-full rounded-xl skeleton-pulse" />
+    <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 space-y-4">
+      <div className="h-44 w-full rounded-xl skeleton-pulse" />
       <div className="flex items-center gap-3">
         <div className="h-10 w-10 rounded-full skeleton-pulse" />
         <div className="flex-1 space-y-2">
@@ -243,11 +255,15 @@ export function SkeletonCard() {
   );
 }
 
-export function DevSampleBanner({ label = "Development Preview UI" }: { label?: string }) {
+export function DevSampleBanner({
+  label = "Midnight Seduction UI",
+}: {
+  label?: string;
+}) {
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-[#C6A66B]/30 bg-[#C6A66B]/8 px-3 py-1 text-[11px] text-[#C6A66B]">
+    <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/10 px-3 py-1 text-[11px] text-[var(--color-primary)]">
       <Sparkles className="h-3 w-3" />
-      <span>{label} · Sample Environment Data</span>
+      <span>{label} · Sample Data</span>
     </div>
   );
 }

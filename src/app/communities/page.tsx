@@ -8,11 +8,7 @@ import {
   formatCompactNumber,
 } from "@/mocks/afterdark-data";
 import { useAfterdark } from "@/context/AfterdarkContext";
-import {
-  Badge,
-  Button,
-  DevSampleBanner,
-} from "@/components/ui/Primitives";
+import { Badge, Button } from "@/components/ui/Primitives";
 import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
 export default function CommunitiesPage() {
@@ -57,23 +53,18 @@ export default function CommunitiesPage() {
   };
 
   return (
-    <div className="space-y-7">
-      <div>
-        <div className="mb-2">
-          <DevSampleBanner label="Private Creator Communities UI" />
-        </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-white">
+    <div className="space-y-6">
+      <div className="border-b border-[var(--border-subtle)] pb-3">
+        <h1 className="text-base font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
           Private Communities
         </h1>
-        <p className="mt-1 text-sm text-[#969696]">
-          Subscriber-only salons, creator announcements, and moderated member
-          threads.
+        <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
+          Subscriber-only salons, announcements, and moderated member lounges
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Space Selector */}
-        <div className="lg:col-span-4 space-y-3">
+      <div className="grid gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-4 space-y-2.5">
           {communities.map((space) => {
             const selected = space.id === active.id;
             const unlocked = subscribedCreatorUsernames.includes(
@@ -86,23 +77,23 @@ export default function CommunitiesPage() {
                 onClick={() => setSelectedId(space.id)}
                 className={`w-full text-left rounded-2xl p-4 border transition-all cursor-pointer ${
                   selected
-                    ? "border-[#C6A66B] bg-[#C6A66B]/10"
-                    : "border-white/[0.08] bg-[#141414] hover:border-white/20"
+                    ? "border-[var(--color-primary)] bg-[var(--bg-elevated)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:border-[var(--border-strong)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <Badge variant={unlocked ? "emerald" : "gold"}>
                     {unlocked ? "Joined" : `${space.requiredTier} Tier`}
                   </Badge>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-[#969696] tabular-nums">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-muted)] tabular-nums">
                     <Users className="h-3 w-3" />
                     {formatCompactNumber(space.memberCount)}
                   </span>
                 </div>
-                <h2 className="mt-2.5 font-editorial text-2xl text-white">
+                <h2 className="mt-2 font-editorial text-xl text-[var(--ink-primary)]">
                   {space.name}
                 </h2>
-                <p className="text-xs text-[#969696]">
+                <p className="text-xs text-[var(--ink-secondary)]">
                   Hosted by {space.creatorName}
                 </p>
               </button>
@@ -110,33 +101,32 @@ export default function CommunitiesPage() {
           })}
         </div>
 
-        {/* Active Lounge */}
-        <div className="lg:col-span-8 space-y-5">
-          <div className="surface-card rounded-3xl overflow-hidden">
+        <div className="lg:col-span-8 space-y-4">
+          <div className="surface-card rounded-2xl overflow-hidden">
             <EditorialMedia
               variant={active.artVariant}
-              className="h-44"
+              className="h-40"
               sublabel={`${active.requiredTier} Membership Lounge`}
               label={active.name}
             />
-            <div className="p-5 sm:p-6 space-y-4">
+            <div className="p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-[#969696] max-w-xl">
+                <p className="text-sm text-[var(--ink-secondary)] max-w-xl">
                   {active.description}
                 </p>
-                <div className="flex items-center gap-2 text-xs text-[#969696]">
-                  <Shield className="h-3.5 w-3.5 text-[#C6A66B]" />
-                  <span>Moderated Lounge</span>
-                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
+                  <Shield className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                  Moderated
+                </span>
               </div>
 
-              <div className="rounded-2xl border border-[#C6A66B]/30 bg-[#0B0B0B] p-4 flex items-start gap-3">
-                <Pin className="h-4 w-4 text-[#C6A66B] shrink-0 mt-0.5" />
+              <div className="rounded-xl border border-[var(--color-primary)]/30 bg-[var(--bg-canvas)] p-3.5 flex items-start gap-2.5">
+                <Pin className="h-4 w-4 text-[var(--color-primary)] shrink-0 mt-0.5" />
                 <div className="text-xs">
-                  <p className="uppercase tracking-wider text-[#C6A66B] font-semibold">
+                  <p className="uppercase tracking-wider text-[var(--color-primary)] font-semibold">
                     Creator Announcement
                   </p>
-                  <p className="mt-1 text-white/85">
+                  <p className="mt-1 text-[var(--ink-primary)]">
                     {active.pinnedAnnouncement}
                   </p>
                 </div>
@@ -145,14 +135,14 @@ export default function CommunitiesPage() {
           </div>
 
           {!hasAccess ? (
-            <div className="surface-card rounded-3xl p-8 text-center space-y-4">
-              <Lock className="h-7 w-7 text-[#C6A66B] mx-auto" />
-              <h3 className="font-editorial text-2xl text-white">
+            <div className="surface-card rounded-2xl p-8 text-center space-y-3">
+              <Lock className="h-7 w-7 text-[var(--color-primary)] mx-auto" />
+              <h3 className="font-editorial text-2xl text-[var(--ink-primary)]">
                 {active.requiredTier} Membership Required
               </h3>
-              <p className="text-xs text-[#969696] max-w-md mx-auto">
+              <p className="text-xs text-[var(--ink-secondary)] max-w-md mx-auto">
                 Join {active.creatorName}’s {active.requiredTier} tier to read
-                discussions, RSVP for salons, and post inside {active.name}.
+                discussions and post inside {active.name}.
               </p>
               {creator && (
                 <Button
@@ -164,19 +154,19 @@ export default function CommunitiesPage() {
               )}
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="space-y-3">
               <form
                 onSubmit={submitCommunityPost}
-                className="surface-card rounded-2xl p-4 flex gap-3"
+                className="surface-card rounded-2xl p-3.5 flex gap-2.5"
               >
                 <input
                   type="text"
                   value={postText}
                   onChange={(e) => setPostText(e.target.value)}
                   placeholder={`Share an update in ${active.name}…`}
-                  className="flex-1 rounded-full border border-white/10 bg-[#080808] px-4 py-2.5 text-xs text-white focus:border-[#C6A66B] focus:outline-none"
+                  className="flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs text-[var(--ink-primary)] focus:border-[var(--color-primary)] focus:outline-none"
                 />
-                <Button variant="gold" size="md" type="submit">
+                <Button variant="gold" size="sm" type="submit">
                   Post
                 </Button>
               </form>
@@ -184,23 +174,23 @@ export default function CommunitiesPage() {
               {active.recentPosts.map((item) => (
                 <div
                   key={item.id}
-                  className="surface-card rounded-2xl p-5 space-y-2.5"
+                  className="surface-card rounded-2xl p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium text-white">
+                      <span className="text-sm font-semibold text-[var(--ink-primary)]">
                         {item.author}
                       </span>
                       <Badge variant="gold">{item.roleBadge}</Badge>
                     </div>
-                    <span className="text-xs text-[#969696]">
+                    <span className="text-xs text-[var(--ink-muted)]">
                       {item.timestamp}
                     </span>
                   </div>
-                  <p className="text-sm text-white/85 leading-relaxed">
+                  <p className="text-sm text-[var(--ink-primary)]/90 leading-relaxed">
                     {item.content}
                   </p>
-                  <p className="text-xs text-[#969696]">
+                  <p className="text-xs text-[var(--ink-muted)]">
                     {item.replies} replies
                   </p>
                 </div>

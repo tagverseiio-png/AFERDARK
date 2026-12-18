@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   Ban,
   Check,
   ExternalLink,
@@ -10,6 +11,8 @@ import {
   Lock,
   MapPin,
   MessageSquare,
+  Search,
+  Settings,
   Share2,
   UserCheck,
   UserPlus,
@@ -28,6 +31,7 @@ import {
   Badge,
   Button,
   VerifiedCrest,
+  cn,
 } from "@/components/ui/Primitives";
 import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
@@ -53,424 +57,396 @@ export function CreatorProfileClient({ username }: { username: string }) {
   );
 
   const [activeTab, setActiveTab] = useState<
-    "POSTS" | "EXCLUSIVE" | "COMMUNITY" | "LIVE"
+    "POSTS" | "EXCLUSIVE" | "TIERS" | "COMMUNITY" | "LIVE"
   >("POSTS");
+  const [postQuery, setPostQuery] = useState("");
 
   const isFollowing = followedUsernames.includes(creator.username);
   const isSubscribed = subscribedCreatorUsernames.includes(creator.username);
 
-  const displayedPosts =
+  const displayedPosts = (
     activeTab === "EXCLUSIVE"
       ? creatorPosts.filter((p) => p.accessLevel !== "PUBLIC")
-      : creatorPosts;
+      : creatorPosts
+  ).filter(
+    (p) =>
+      !postQuery.trim() ||
+      p.title.toLowerCase().includes(postQuery.toLowerCase()) ||
+      p.caption.toLowerCase().includes(postQuery.toLowerCase())
+  );
 
   return (
-    <div className="space-y-8">
-      {/* Cover & Identity Hero */}
-      <section className="surface-card rounded-3xl overflow-hidden">
+    <div className="grid gap-6 xl:grid-cols-12 items-start">
+      {/* Main Profile Column (Screenshots 7-9) */}
+      <div className="xl:col-span-8 surface-card rounded-2xl overflow-hidden">
         <EditorialMedia
           variant={creator.artVariant}
-          className="h-56 sm:h-72 w-full"
-          sublabel={creator.accentLabel}
+          className="h-44 sm:h-52 w-full"
         >
-          <div className="absolute top-4 right-4 flex items-center gap-2">
-            {creator.isLive && <Badge variant="live">Live Salon Active</Badge>}
-            <Badge variant="gold">18+ KYC Verified</Badge>
+          <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <Link
+                href="/discover"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#100B12]/60 text-white hover:bg-[#100B12]/80"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+              <span className="text-sm font-semibold text-white drop-shadow">
+                {creator.displayName}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {creator.isLive && <Badge variant="live">Live</Badge>}
+              <Badge variant="gold">18+ KYC</Badge>
+            </div>
           </div>
         </EditorialMedia>
 
-        <div className="px-5 sm:px-8 pb-7">
-          <div className="-mt-12 sm:-mt-14 flex flex-col md:flex-row md:items-end justify-between gap-5">
-            <div className="flex flex-col sm:flex-row sm:items-end gap-4">
-              <div className="rounded-full bg-[#080808] p-1.5 w-fit">
-                <Avatar
-                  name={creator.displayName}
-                  artVariant={creator.artVariant}
-                  size="xl"
-                  isLive={creator.isLive}
-                  verified={creator.verified}
-                />
-              </div>
-
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="font-editorial text-3xl sm:text-4xl text-white">
-                    {creator.displayName}
-                  </h1>
-                  {creator.verified && <VerifiedCrest size="md" />}
-                  {isSubscribed && (
-                    <Badge variant="emerald">Active Member</Badge>
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#969696]">
-                  <span>@{creator.username}</span>
-                  <span>·</span>
-                  <span className="inline-flex items-center gap-1 text-white/80">
-                    <MapPin className="h-3.5 w-3.5 text-[#C6A66B]" />
-                    {creator.city}
-                  </span>
-                  <span>·</span>
-                  <span>{creator.category}</span>
-                </div>
-              </div>
+        <div className="px-5 pb-5">
+          <div className="-mt-11 flex flex-wrap items-end justify-between gap-4">
+            <div className="rounded-full bg-[var(--bg-card)] p-1">
+              <Avatar
+                name={creator.displayName}
+                artVariant={creator.artVariant}
+                size="xl"
+                isLive={creator.isLive}
+                verified={creator.verified}
+              />
             </div>
 
-            {/* Action Bar */}
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2 pt-2">
               <Button
                 variant={isFollowing ? "outline-gold" : "surface"}
-                size="md"
+                size="sm"
                 onClick={() =>
                   toggleFollow(creator.username, creator.displayName)
                 }
               >
                 {isFollowing ? (
                   <>
-                    <UserCheck className="h-4 w-4" />
+                    <UserCheck className="h-3.5 w-3.5" />
                     <span>Following</span>
                   </>
                 ) : (
                   <>
-                    <UserPlus className="h-4 w-4" />
+                    <UserPlus className="h-3.5 w-3.5" />
                     <span>Follow</span>
                   </>
                 )}
               </Button>
-
-              <Link href="/messages">
-                <Button variant="surface" size="md">
-                  <MessageSquare className="h-4 w-4 text-[#C6A66B]" />
-                  <span>Message</span>
+              <Link href="/studio">
+                <Button variant="surface" size="sm">
+                  <Settings className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                  <span>Edit Profile</span>
                 </Button>
               </Link>
-
               <Button
                 variant="gold"
-                size="md"
+                size="sm"
                 onClick={() => openSubscriptionModal(creator)}
               >
                 {isSubscribed
                   ? "Manage Tier"
-                  : `Subscribe · From ${formatInr(creator.tiers[0].priceInr)}`}
+                  : `Subscribe · ${formatInr(creator.tiers[0].priceInr)}`}
               </Button>
-
               <button
                 type="button"
                 aria-label="Share profile"
                 onClick={() =>
                   pushToast("Profile Link Copied", `@${creator.username}`)
                 }
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[#0B0B0B] text-[#969696] hover:text-white cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
               >
                 <Share2 className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8 space-y-4">
-              <p className="text-sm leading-relaxed text-white/85 max-w-2xl">
-                {creator.bio}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 text-xs text-[#969696]">
-                {creator.socialLinks.instagram && (
-                  <span className="inline-flex items-center gap-1.5 text-white/80">
-                    <ExternalLink className="h-3.5 w-3.5 text-[#C6A66B]" />
-                    Instagram {creator.socialLinks.instagram}
-                  </span>
-                )}
-                {creator.socialLinks.website && (
-                  <span className="inline-flex items-center gap-1.5 text-white/80">
-                    <ExternalLink className="h-3.5 w-3.5 text-[#C6A66B]" />
-                    {creator.socialLinks.website}
-                  </span>
-                )}
-              </div>
+          <div className="mt-4 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="font-editorial text-3xl text-[var(--ink-primary)]">
+                {creator.displayName}
+              </h1>
+              {creator.verified && <VerifiedCrest size="md" />}
+              {isSubscribed && <Badge variant="emerald">Subscribed</Badge>}
             </div>
-
-            <div className="lg:col-span-4 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0B0B0B] p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#969696]">
-                  Followers
-                </p>
-                <p className="mt-1 font-editorial text-3xl text-white tabular-nums">
-                  {formatCompactNumber(creator.followerCount)}
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0B0B0B] p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#969696]">
-                  Subscribers
-                </p>
-                <p className="mt-1 font-editorial text-3xl text-[#C6A66B] tabular-nums">
-                  {formatCompactNumber(creator.subscriberCount)}
-                </p>
-              </div>
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-secondary)]">
+              <span>@{creator.username}</span>
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3 w-3 text-[var(--color-primary)]" />
+                {creator.city}
+              </span>
+              <span>·</span>
+              <span>{formatCompactNumber(creator.followerCount)} followers</span>
+              <span>·</span>
+              <span>{formatCompactNumber(creator.subscriberCount)} subscribers</span>
             </div>
-          </div>
-
-          <div className="mt-5 flex items-center gap-4 border-t border-white/[0.06] pt-4 text-xs text-[#969696]">
-            <button
-              type="button"
-              onClick={() =>
-                pushToast(
-                  "Report Submitted",
-                  `Flagged @${creator.username} for moderator review`
-                )
-              }
-              className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer"
-            >
-              <Flag className="h-3.5 w-3.5" />
-              Report Profile
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                pushToast(
-                  "Block Controls",
-                  `You can mute or block @${creator.username} anytime.`
-                )
-              }
-              className="inline-flex items-center gap-1.5 hover:text-white cursor-pointer"
-            >
-              <Ban className="h-3.5 w-3.5" />
-              Block User
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Membership Tier Cards */}
-      <section className="space-y-4">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#C6A66B]">
-              Membership Plans
+            <p className="text-sm text-[var(--ink-primary)]/90 leading-relaxed pt-1">
+              {creator.bio}
             </p>
-            <h2 className="font-editorial text-3xl text-white mt-1">
-              Choose Your Access Tier
-            </h2>
-          </div>
-          <span className="text-xs text-[#969696]">
-            INR monthly billing · Upgrade or cancel anytime
-          </span>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-          {creator.tiers.map((tier) => (
-            <div
-              key={tier.id}
-              className={`rounded-3xl p-6 flex flex-col justify-between gap-6 border transition-all ${
-                tier.featured
-                  ? "bg-[#16130E] border-[#C6A66B]/60 shadow-[0_0_32px_rgba(198,166,107,0.1)]"
-                  : "bg-[#141414] border-white/[0.08]"
-              }`}
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C6A66B]">
-                    {tier.name}
-                  </span>
-                  {tier.featured && <Badge variant="gold">Most Popular</Badge>}
-                </div>
-
-                <div>
-                  <p className="font-editorial text-4xl text-white tabular-nums">
-                    {formatInr(tier.priceInr)}
-                    <span className="font-sans text-xs text-[#969696]">
-                      {" "}
-                      / month
-                    </span>
-                  </p>
-                  <p className="mt-1 text-sm text-white/85">{tier.tagline}</p>
-                </div>
-
-                <ul className="space-y-2.5 border-t border-white/[0.08] pt-4">
-                  {tier.perks.map((perk) => (
-                    <li
-                      key={perk}
-                      className="flex items-start gap-2.5 text-xs text-[#969696]"
-                    >
-                      <Check className="h-3.5 w-3.5 text-[#C6A66B] mt-0.5 shrink-0" />
-                      <span className="text-white/85">{perk}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Button
-                variant={tier.featured ? "gold" : "surface"}
-                size="lg"
-                className="w-full"
-                onClick={() => openSubscriptionModal(creator, tier.id)}
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--ink-secondary)] pt-1">
+              {creator.socialLinks.instagram && (
+                <span className="inline-flex items-center gap-1">
+                  <ExternalLink className="h-3 w-3 text-[var(--color-primary)]" />
+                  {creator.socialLinks.instagram}
+                </span>
+              )}
+              <Link
+                href="/messages"
+                className="inline-flex items-center gap-1 text-[var(--color-primary)] hover:underline"
               >
-                Select {tier.name}
-              </Button>
+                <MessageSquare className="h-3 w-3" />
+                Direct Message
+              </Link>
+              <button
+                type="button"
+                onClick={() =>
+                  pushToast("Reported Profile", `@${creator.username}`)
+                }
+                className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer"
+              >
+                <Flag className="h-3 w-3" />
+                Report
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  pushToast("Block Options", `@${creator.username}`)
+                }
+                className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer"
+              >
+                <Ban className="h-3 w-3" />
+                Block
+              </button>
             </div>
-          ))}
+          </div>
         </div>
-      </section>
 
-      {/* Content Vault Tabs */}
-      <section className="space-y-5">
-        <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-3">
+        {/* Underline Tabs (scrollable on mobile, 5-col grid on sm+) */}
+        <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-5 border-y border-[var(--border-subtle)] text-[11px] font-bold uppercase tracking-wider">
           {(
             [
               { id: "POSTS", label: `Posts (${creatorPosts.length})` },
-              { id: "EXCLUSIVE", label: "Exclusive Previews" },
-              { id: "COMMUNITY", label: "Private Community" },
-              { id: "LIVE", label: `Live Sessions (${creatorLives.length})` },
+              { id: "EXCLUSIVE", label: "Exclusive" },
+              { id: "TIERS", label: "Tiers" },
+              { id: "COMMUNITY", label: "Club" },
+              { id: "LIVE", label: "Live" },
             ] as const
           ).map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors cursor-pointer ${
+              className={cn(
+                "py-3.5 px-4 sm:px-2 whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer",
                 activeTab === tab.id
-                  ? "bg-[#C6A66B] text-[#080808]"
-                  : "bg-[#141414] text-[#969696] hover:text-white border border-white/10"
-              }`}
+                  ? "border-[var(--color-primary)] text-[var(--ink-primary)]"
+                  : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+              )}
             >
               {tab.label}
             </button>
           ))}
         </div>
 
-        {(activeTab === "POSTS" || activeTab === "EXCLUSIVE") && (
-          <div className="grid gap-5 md:grid-cols-2">
-            {displayedPosts.length === 0 ? (
-              <div className="surface-card rounded-2xl p-8 text-center md:col-span-2 text-sm text-[#969696]">
-                No posts published in this filter yet.
-              </div>
-            ) : (
-              displayedPosts.map((post) => {
-                const locked =
-                  post.accessLevel !== "PUBLIC" &&
-                  post.accessLevel !== "FOLLOWERS" &&
-                  !isSubscribed;
-                return (
-                  <div
-                    key={post.id}
-                    className="surface-card rounded-2xl overflow-hidden flex flex-col"
-                  >
-                    <EditorialMedia
-                      variant={post.artVariant}
-                      blurred={locked}
-                      className="h-56"
-                      sublabel={post.mediaKind}
-                      label={!locked ? post.title : undefined}
+        <div className="p-5">
+          {(activeTab === "POSTS" || activeTab === "EXCLUSIVE") && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {displayedPosts.length === 0 ? (
+                <p className="text-sm text-[var(--ink-secondary)] py-10 text-center sm:col-span-2">
+                  No posts match this view.
+                </p>
+              ) : (
+                displayedPosts.map((post) => {
+                  const locked =
+                    post.accessLevel !== "PUBLIC" &&
+                    post.accessLevel !== "FOLLOWERS" &&
+                    !isSubscribed;
+                  return (
+                    <div
+                      key={post.id}
+                      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] overflow-hidden"
                     >
-                      {locked && (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-black/45">
-                          <Lock className="h-6 w-6 text-[#C6A66B] mb-2" />
-                          <p className="font-editorial text-xl text-white">
-                            {post.requiredTierName} Exclusive
-                          </p>
-                          <Button
-                            variant="gold"
-                            size="sm"
-                            className="mt-3"
-                            onClick={() => openSubscriptionModal(creator)}
-                          >
-                            Unlock · {formatInr(post.requiredPriceInr ?? 499)}
-                          </Button>
-                        </div>
-                      )}
-                    </EditorialMedia>
-                    <div className="p-4 space-y-1.5">
-                      <h3 className="font-editorial text-xl text-white">
-                        {post.title}
-                      </h3>
-                      <p className="text-xs text-[#969696] line-clamp-2">
-                        {post.caption}
-                      </p>
+                      <EditorialMedia
+                        variant={post.artVariant}
+                        blurred={locked}
+                        className="h-44"
+                        sublabel={post.mediaKind}
+                      >
+                        {locked && (
+                          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-[#100B12]/55">
+                            <Lock className="h-5 w-5 text-[#F1B9CB] mb-1.5" />
+                            <Button
+                              variant="gold"
+                              size="sm"
+                              onClick={() => openSubscriptionModal(creator)}
+                            >
+                              Unlock · {formatInr(post.requiredPriceInr ?? 499)}
+                            </Button>
+                          </div>
+                        )}
+                      </EditorialMedia>
+                      <div className="p-3.5">
+                        <h3 className="font-editorial text-lg text-[var(--ink-primary)] line-clamp-1">
+                          {post.title}
+                        </h3>
+                        <p className="text-xs text-[var(--ink-secondary)] line-clamp-2 mt-0.5">
+                          {post.caption}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        )}
+                  );
+                })
+              )}
+            </div>
+          )}
 
-        {activeTab === "COMMUNITY" && (
-          <div className="surface-card rounded-3xl p-6 space-y-4">
-            {creatorCommunity ? (
-              <>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <Badge variant="gold">
-                      {creatorCommunity.requiredTier} Tier Lounge
-                    </Badge>
-                    <h3 className="mt-2 font-editorial text-2xl text-white">
-                      {creatorCommunity.name}
-                    </h3>
-                    <p className="text-xs text-[#969696]">
-                      {creatorCommunity.description}
+          {activeTab === "TIERS" && (
+            <div className="grid gap-4 md:grid-cols-3">
+              {creator.tiers.map((tier) => (
+                <div
+                  key={tier.id}
+                  className={cn(
+                    "rounded-2xl p-4 border flex flex-col justify-between gap-4",
+                    tier.featured
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+                  )}
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary)]">
+                        {tier.name}
+                      </span>
+                      {tier.featured && <Badge variant="gold">Popular</Badge>}
+                    </div>
+                    <p className="font-editorial text-3xl text-[var(--ink-primary)] tabular-nums">
+                      {formatInr(tier.priceInr)}
+                      <span className="font-sans text-xs text-[var(--ink-secondary)]">
+                        /mo
+                      </span>
                     </p>
+                    <ul className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+                      {tier.perks.map((perk) => (
+                        <li key={perk} className="flex items-start gap-1.5">
+                          <Check className="h-3.5 w-3.5 text-[var(--color-primary)] shrink-0 mt-0.5" />
+                          <span>{perk}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+                  <Button
+                    variant={tier.featured ? "gold" : "surface"}
+                    size="sm"
+                    className="w-full"
+                    onClick={() => openSubscriptionModal(creator, tier.id)}
+                  >
+                    Select {tier.name}
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {activeTab === "COMMUNITY" && (
+            <div className="space-y-3">
+              {creatorCommunity ? (
+                <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 space-y-3">
+                  <Badge variant="gold">
+                    {creatorCommunity.requiredTier} Club
+                  </Badge>
+                  <h3 className="font-editorial text-2xl text-[var(--ink-primary)]">
+                    {creatorCommunity.name}
+                  </h3>
+                  <p className="text-xs text-[var(--ink-secondary)]">
+                    {creatorCommunity.description}
+                  </p>
                   <Link href="/communities">
                     <Button variant="gold" size="sm">
                       Open Community Lounge
                     </Button>
                   </Link>
                 </div>
-                <div className="rounded-2xl border border-[#C6A66B]/25 bg-[#0B0B0B] p-4 text-xs text-white/85">
-                  <span className="text-[#C6A66B] font-semibold uppercase tracking-wider mr-2">
-                    Pinned:
-                  </span>
-                  {creatorCommunity.pinnedAnnouncement}
-                </div>
-              </>
-            ) : (
-              <p className="text-sm text-[#969696]">
-                This creator has not opened a private community lounge yet.
-              </p>
-            )}
-          </div>
-        )}
+              ) : (
+                <p className="text-xs text-[var(--ink-secondary)]">
+                  No community lounge opened yet.
+                </p>
+              )}
+            </div>
+          )}
 
-        {activeTab === "LIVE" && (
-          <div className="grid gap-4 md:grid-cols-2">
-            {creatorLives.length === 0 ? (
-              <div className="surface-card rounded-2xl p-8 text-sm text-[#969696]">
-                No upcoming live sessions scheduled.
-              </div>
-            ) : (
-              creatorLives.map((session) => (
-                <div
-                  key={session.id}
-                  className="surface-card rounded-2xl p-5 space-y-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <Badge
-                      variant={
-                        session.status === "LIVE_NOW" ? "live" : "gold"
-                      }
-                    >
-                      {session.startsLabel}
-                    </Badge>
-                    <span className="text-xs text-[#969696]">
-                      {session.accessLevel}
-                    </span>
+          {activeTab === "LIVE" && (
+            <div className="space-y-3">
+              {creatorLives.length === 0 ? (
+                <p className="text-xs text-[var(--ink-secondary)]">
+                  No upcoming live events.
+                </p>
+              ) : (
+                creatorLives.map((s) => (
+                  <div
+                    key={s.id}
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 flex items-center justify-between gap-3"
+                  >
+                    <div>
+                      <Badge variant={s.status === "LIVE_NOW" ? "live" : "gold"}>
+                        {s.startsLabel}
+                      </Badge>
+                      <h3 className="mt-2 font-editorial text-xl text-[var(--ink-primary)]">
+                        {s.title}
+                      </h3>
+                    </div>
+                    <Link href="/live">
+                      <Button variant="outline-gold" size="sm">
+                        Join Stage
+                      </Button>
+                    </Link>
                   </div>
-                  <h3 className="font-editorial text-2xl text-white">
-                    {session.title}
-                  </h3>
-                  <p className="text-xs text-[#969696]">
-                    {session.description}
-                  </p>
-                  <Link href="/live">
-                    <Button variant="outline-gold" size="sm">
-                      Enter Live Stage
-                    </Button>
-                  </Link>
-                </div>
-              ))
-            )}
+                ))
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Right Profile Utility Rail (Screenshots 7-9) */}
+      <aside className="xl:col-span-4 space-y-4">
+        <div className="relative">
+          <input
+            type="text"
+            value={postQuery}
+            onChange={(e) => setPostQuery(e.target.value)}
+            placeholder="Search user's post"
+            className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] pl-4 pr-10 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--color-primary)] focus:outline-none"
+          />
+          <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--ink-muted)]" />
+        </div>
+
+        <div className="surface-card rounded-2xl p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
+              Membership Spotlight
+            </span>
+            <Badge variant="gold">INR Tiers</Badge>
           </div>
-        )}
-      </section>
+          <p className="font-editorial text-2xl text-[var(--ink-primary)]">
+            {creator.tiers[1]?.name ?? "Premium"} ·{" "}
+            {formatInr(creator.tiers[1]?.priceInr ?? 499)}/mo
+          </p>
+          <p className="text-xs text-[var(--ink-secondary)]">
+            {creator.tiers[1]?.tagline}
+          </p>
+          <Button
+            variant="gold"
+            className="w-full uppercase text-xs tracking-wider"
+            onClick={() =>
+              openSubscriptionModal(creator, creator.tiers[1]?.id)
+            }
+          >
+            Unlock Full Access
+          </Button>
+        </div>
+      </aside>
     </div>
   );
 }

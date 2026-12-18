@@ -12,11 +12,7 @@ import {
 } from "lucide-react";
 import { LIVE_SESSIONS } from "@/mocks/afterdark-data";
 import { useAfterdark } from "@/context/AfterdarkContext";
-import {
-  Badge,
-  Button,
-  DevSampleBanner,
-} from "@/components/ui/Primitives";
+import { Badge, Button } from "@/components/ui/Primitives";
 import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
 export default function LivePage() {
@@ -37,7 +33,8 @@ export default function LivePage() {
   const [chatInput, setChatInput] = useState("");
   const [slowMode, setSlowMode] = useState(true);
 
-  const liveNow = LIVE_SESSIONS.find((l) => l.status === "LIVE_NOW") ?? LIVE_SESSIONS[0];
+  const liveNow =
+    LIVE_SESSIONS.find((l) => l.status === "LIVE_NOW") ?? LIVE_SESSIONS[0];
   const upcoming = LIVE_SESSIONS.filter((l) => l.id !== liveNow.id);
 
   const sendChat = (e: React.FormEvent) => {
@@ -51,26 +48,21 @@ export default function LivePage() {
   };
 
   return (
-    <div className="space-y-8">
-      <div>
-        <div className="mb-2">
-          <DevSampleBanner label="Live Experiences & Moderated Stage UI" />
-        </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl text-white">
+    <div className="space-y-6">
+      <div className="border-b border-[var(--border-subtle)] pb-3">
+        <h1 className="text-base font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
           Live Experiences
         </h1>
-        <p className="mt-1 text-sm text-[#969696]">
+        <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
           Subscriber-only salons, acoustic sets, and scheduled studio sessions
-          powered by approved low-latency streaming SDK integration.
         </p>
       </div>
 
-      {/* Active Live Stage */}
-      <section className="surface-card rounded-3xl overflow-hidden grid lg:grid-cols-12">
+      <section className="surface-card rounded-2xl overflow-hidden grid lg:grid-cols-12">
         <div className="lg:col-span-8 relative">
           <EditorialMedia
             variant={liveNow.artVariant}
-            className="aspect-video w-full h-full min-h-[320px]"
+            className="aspect-video w-full h-full min-h-[300px]"
             sublabel={`${liveNow.city} · ${liveNow.category}`}
             label={liveNow.title}
           >
@@ -80,14 +72,14 @@ export default function LivePage() {
                   <Radio className="h-3 w-3 animate-pulse" />
                   Live Now
                 </Badge>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 border border-white/15 px-3 py-1 text-xs text-white tabular-nums">
-                  <Eye className="h-3.5 w-3.5 text-[#C6A66B]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#100B12]/75 border border-[#F1B9CB]/25 px-3 py-1 text-xs text-white tabular-nums">
+                  <Eye className="h-3.5 w-3.5 text-[#F1B9CB]" />
                   {liveNow.viewerCount} watching
                 </span>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 border border-white/15 px-3 py-1 text-[11px] text-[#969696]">
-                <VideoOff className="h-3 w-3 text-[#C6A66B]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#100B12]/75 border border-[#F1B9CB]/25 px-3 py-1 text-[11px] text-[#F1B9CB]">
+                <VideoOff className="h-3 w-3" />
                 {liveNow.recordingAllowed
                   ? "VOD Replay Enabled"
                   : "No Recording · Ephemeral Salon"}
@@ -95,57 +87,56 @@ export default function LivePage() {
             </div>
 
             <div className="absolute bottom-14 left-4 right-4 rounded-2xl glass-panel p-4 max-w-lg">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#C6A66B]">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#F1B9CB]">
                 Streaming Container Ready
               </p>
               <p className="mt-1 text-xs text-white/85">
                 Hosted by {liveNow.creatorName} (@{liveNow.creatorUsername}).
-                Approved streaming provider player mounts here in Phase 3.
+                Approved streaming provider SDK mounts here.
               </p>
             </div>
           </EditorialMedia>
         </div>
 
-        {/* Live Moderated Chat */}
-        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/[0.08] bg-[#0B0B0B] flex flex-col justify-between min-h-[360px]">
-          <div className="px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-white">
-              Moderated Live Chat
+        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] bg-[var(--bg-canvas)]/50 flex flex-col justify-between min-h-[340px]">
+          <div className="px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--ink-primary)]">
+              Moderated Chat
             </span>
             <button
               type="button"
               onClick={() => setSlowMode((v) => !v)}
-              className="inline-flex items-center gap-1 text-[11px] text-[#C6A66B] cursor-pointer"
+              className="inline-flex items-center gap-1 text-[11px] text-[var(--color-primary)] cursor-pointer"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               {slowMode ? "Slow Mode On" : "Slow Mode Off"}
             </button>
           </div>
 
-          <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[320px]">
+          <div className="flex-1 p-4 space-y-2.5 overflow-y-auto max-h-[300px]">
             {chatMessages.map((msg) => (
               <div
                 key={msg.id}
-                className="rounded-xl bg-[#141414] border border-white/[0.06] px-3.5 py-2.5 text-xs"
+                className="rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs"
               >
-                <span className="text-[#C6A66B] font-medium mr-2">
+                <span className="text-[var(--color-primary)] font-semibold mr-2">
                   {msg.user}
                 </span>
-                <span className="text-white/90">{msg.text}</span>
+                <span className="text-[var(--ink-primary)]">{msg.text}</span>
               </div>
             ))}
           </div>
 
           <form
             onSubmit={sendChat}
-            className="p-3.5 border-t border-white/[0.08] flex gap-2"
+            className="p-3 border-t border-[var(--border-subtle)] flex gap-2"
           >
             <input
               type="text"
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               placeholder="Send a live comment…"
-              className="flex-1 rounded-full border border-white/10 bg-[#141414] px-3.5 py-2 text-xs text-white focus:border-[#C6A66B] focus:outline-none"
+              className="flex-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs text-[var(--ink-primary)] focus:border-[var(--color-primary)] focus:outline-none"
             />
             <Button variant="gold" size="sm" type="submit" aria-label="Send chat">
               <Send className="h-3.5 w-3.5" />
@@ -154,40 +145,39 @@ export default function LivePage() {
         </div>
       </section>
 
-      {/* Upcoming Sessions */}
-      <section className="space-y-4">
-        <h2 className="font-editorial text-2xl text-white">
+      <section className="space-y-3">
+        <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink-secondary)]">
           Upcoming Scheduled Sessions
         </h2>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {upcoming.map((session) => {
             const registered = registeredIds.includes(session.id);
             return (
               <div
                 key={session.id}
-                className="surface-card rounded-3xl p-6 flex flex-col justify-between gap-4"
+                className="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="gold">
                       <Calendar className="h-3 w-3" />
                       {session.startsLabel}
                     </Badge>
-                    <span className="inline-flex items-center gap-1 text-xs text-[#969696]">
-                      <Lock className="h-3 w-3 text-[#C6A66B]" />
-                      {session.accessLevel} Access
+                    <span className="inline-flex items-center gap-1 text-xs text-[var(--ink-secondary)]">
+                      <Lock className="h-3 w-3 text-[var(--color-primary)]" />
+                      {session.accessLevel}
                     </span>
                   </div>
-                  <h3 className="font-editorial text-2xl text-white">
+                  <h3 className="font-editorial text-2xl text-[var(--ink-primary)]">
                     {session.title}
                   </h3>
-                  <p className="text-xs text-[#969696]">
+                  <p className="text-xs text-[var(--ink-secondary)]">
                     {session.description}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-white/[0.08] pt-4">
-                  <span className="text-xs text-[#969696] tabular-nums">
+                <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5">
+                  <span className="text-xs text-[var(--ink-muted)] tabular-nums">
                     {session.registeredCount} registered · {session.city}
                   </span>
                   <Button

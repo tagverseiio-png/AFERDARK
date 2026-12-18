@@ -1,7 +1,9 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import type { CreatorProfile, MembershipTier, UserRole } from "@/types/afterdark";
+
+export type ThemeMode = "dark" | "light";
 
 export interface ToastMessage {
   id: string;
@@ -15,6 +17,9 @@ interface SubscriptionTarget {
 }
 
 interface AfterdarkContextValue {
+  theme: ThemeMode;
+  setTheme: (mode: ThemeMode) => void;
+  toggleTheme: () => void;
   role: UserRole;
   setRole: (role: UserRole) => void;
   ageConfirmed: boolean;
@@ -38,6 +43,7 @@ interface AfterdarkContextValue {
 const AfterdarkContext = createContext<AfterdarkContextValue | null>(null);
 
 export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<ThemeMode>("dark");
   const [role, setRole] = useState<UserRole>("SUBSCRIBER");
   const [ageConfirmed, setAgeConfirmed] = useState<boolean>(true);
   const [followedUsernames, setFollowedUsernames] = useState<string[]>([
@@ -53,6 +59,10 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
     useState<SubscriptionTarget | null>(null);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
   const dismissToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
@@ -67,6 +77,22 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
     },
     [dismissToast]
   );
+
+  const setTheme = useCallback(
+    (mode: ThemeMode) => {
+      setThemeState(mode);
+      pushToast(mode === "dark" ? "Midnight Dark Theme" : "Rose Editorial Light Theme");
+    },
+    [pushToast]
+  );
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      pushToast(next === "dark" ? "Midnight Dark Theme" : "Rose Editorial Light Theme");
+      return next;
+    });
+  }, [pushToast]);
 
   const confirmAge = useCallback(() => {
     setAgeConfirmed(true);
@@ -101,7 +127,7 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
     (postId: string) => {
       setSavedPostIds((prev) => {
         const exists = prev.includes(postId);
-        pushToast(exists ? "Removed from Saved Vault" : "Saved to Your Vault");
+        pushToast(exists ? "Removed from Bookmarks" : "Saved to Collections");
         return exists ? prev.filter((id) => id !== postId) : [...prev, postId];
       });
     },
@@ -136,6 +162,9 @@ export function AfterdarkProvider({ children }: { children: React.ReactNode }) {
   return (
     <AfterdarkContext.Provider
       value={{
+        theme,
+        setTheme,
+        toggleTheme,
         role,
         setRole,
         ageConfirmed,

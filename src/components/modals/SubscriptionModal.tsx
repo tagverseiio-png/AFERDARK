@@ -48,8 +48,7 @@ function SubscriptionModalContent({
 
   return (
     <div className="space-y-6">
-      {/* Creator Summary */}
-      <div className="flex items-center justify-between rounded-2xl border border-white/[0.08] bg-[#0B0B0B] p-4">
+      <div className="flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
         <div className="flex items-center gap-3.5">
           <Avatar
             name={creator.displayName}
@@ -59,12 +58,12 @@ function SubscriptionModalContent({
           />
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-editorial text-xl text-white">
+              <span className="font-editorial text-xl text-[var(--ink-primary)]">
                 {creator.displayName}
               </span>
               {creator.verified && <VerifiedCrest />}
             </div>
-            <p className="text-xs text-[#969696]">
+            <p className="text-xs text-[var(--ink-secondary)]">
               @{creator.username} · {creator.city}
             </p>
           </div>
@@ -72,9 +71,8 @@ function SubscriptionModalContent({
         <Badge variant="gold">18+ Verified</Badge>
       </div>
 
-      {/* Tier Selector */}
       <div className="space-y-2.5">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#969696]">
+        <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-secondary)]">
           Select Membership Tier
         </p>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -87,23 +85,27 @@ function SubscriptionModalContent({
                 onClick={() => setSelectedTierId(tier.id)}
                 className={`text-left rounded-2xl p-4 border transition-all cursor-pointer ${
                   selected
-                    ? "border-[#C6A66B] bg-[#C6A66B]/10"
-                    : "border-white/10 bg-[#0D0D0D] hover:border-white/25"
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary)]/12"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#C6A66B]">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
                     {tier.name}
                   </span>
                   {tier.featured && (
-                    <span className="text-[10px] text-white/70">Popular</span>
+                    <span className="text-[10px] text-[var(--ink-secondary)]">
+                      Popular
+                    </span>
                   )}
                 </div>
-                <p className="mt-2 font-editorial text-2xl text-white tabular-nums">
+                <p className="mt-2 font-editorial text-2xl text-[var(--ink-primary)] tabular-nums">
                   {formatInr(tier.priceInr)}
-                  <span className="font-sans text-xs text-[#969696]">/mo</span>
+                  <span className="font-sans text-xs text-[var(--ink-secondary)]">
+                    /mo
+                  </span>
                 </p>
-                <p className="mt-1 text-xs text-[#969696] line-clamp-2">
+                <p className="mt-1 text-xs text-[var(--ink-secondary)] line-clamp-2">
                   {tier.tagline}
                 </p>
               </button>
@@ -112,32 +114,30 @@ function SubscriptionModalContent({
         </div>
       </div>
 
-      {/* Perks */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#0B0B0B] p-4 space-y-2">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#969696]">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-2">
+        <p className="text-xs uppercase tracking-[0.18em] text-[var(--ink-secondary)]">
           Included in {activeTier.name}
         </p>
         <ul className="grid gap-2 sm:grid-cols-2">
           {activeTier.perks.map((perk) => (
             <li
               key={perk}
-              className="flex items-start gap-2 text-xs text-white/85"
+              className="flex items-start gap-2 text-xs text-[var(--ink-primary)]"
             >
-              <Check className="h-3.5 w-3.5 text-[#C6A66B] mt-0.5 shrink-0" />
+              <Check className="h-3.5 w-3.5 text-[var(--color-primary)] mt-0.5 shrink-0" />
               <span>{perk}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      {/* Payment Method Selector */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#969696]">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-secondary)]">
             Payment Method (Sandbox UI)
           </p>
-          <span className="inline-flex items-center gap-1 text-[11px] text-[#969696]">
-            <Lock className="h-3 w-3 text-[#C6A66B]" />
+          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-secondary)]">
+            <Lock className="h-3 w-3 text-[var(--color-primary)]" />
             Zero raw card storage
           </span>
         </div>
@@ -157,11 +157,11 @@ function SubscriptionModalContent({
                 onClick={() => setMethod(item.id)}
                 className={`flex items-center justify-center gap-2 rounded-xl border py-3 px-3 text-xs font-medium transition-all cursor-pointer ${
                   active
-                    ? "border-[#C6A66B] bg-[#C6A66B]/12 text-white"
-                    : "border-white/10 bg-[#0D0D0D] text-[#969696] hover:text-white"
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary)]/14 text-[var(--ink-primary)]"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 }`}
               >
-                <Icon className="h-4 w-4 text-[#C6A66B]" />
+                <Icon className="h-4 w-4 text-[var(--color-primary)]" />
                 <span>{item.label}</span>
               </button>
             );
@@ -169,8 +169,8 @@ function SubscriptionModalContent({
         </div>
 
         {method === "UPI" && (
-          <div className="rounded-xl border border-white/10 bg-[#0B0B0B] p-3.5">
-            <label className="block text-[11px] uppercase tracking-wider text-[#969696] mb-1.5">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+            <label className="block text-[11px] uppercase tracking-wider text-[var(--ink-secondary)] mb-1.5">
               UPI ID (GPay · PhonePe · Paytm · BHIM)
             </label>
             <input
@@ -178,52 +178,51 @@ function SubscriptionModalContent({
               value={upiId}
               onChange={(e) => setUpiId(e.target.value)}
               placeholder="yourname@okaxis"
-              className="w-full rounded-lg border border-white/10 bg-[#141414] px-3 py-2.5 text-sm text-white placeholder:text-[#969696]/60 focus:border-[#C6A66B] focus:outline-none"
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2.5 text-sm text-[var(--ink-primary)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
         )}
 
         {method === "CARD" && (
-          <div className="rounded-xl border border-white/10 bg-[#0B0B0B] p-3.5 text-xs text-[#969696]">
-            Hosted payment gateway iframe will mount here upon approved
-            provider onboarding (tokenised recurring mandate — raw card numbers
-            never touch AFTERDARK servers).
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs text-[var(--ink-secondary)]">
+            Hosted payment gateway iframe will mount here upon approved provider
+            onboarding (tokenised recurring mandate — raw card numbers never
+            touch AFTERDARK servers).
           </div>
         )}
 
         {method === "NETBANKING" && (
-          <div className="rounded-xl border border-white/10 bg-[#0B0B0B] p-3.5 text-xs text-[#969696]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs text-[var(--ink-secondary)]">
             Supports HDFC, ICICI, SBI, Axis, and Kotak via RBI-compliant
             e-mandate gateway once sandbox keys are connected.
           </div>
         )}
       </div>
 
-      {/* Summary & Action */}
-      <div className="rounded-2xl border border-white/10 bg-[#0B0B0B] p-4 space-y-2 text-xs">
-        <div className="flex justify-between text-[#969696]">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 space-y-2 text-xs">
+        <div className="flex justify-between text-[var(--ink-secondary)]">
           <span>{activeTier.name} Membership (Monthly)</span>
-          <span className="tabular-nums text-white">
+          <span className="tabular-nums text-[var(--ink-primary)]">
             {formatInr(activeTier.priceInr)}
           </span>
         </div>
-        <div className="flex justify-between text-[#969696]">
+        <div className="flex justify-between text-[var(--ink-secondary)]">
           <span>Estimated GST (18%)</span>
-          <span className="tabular-nums text-white">
+          <span className="tabular-nums text-[var(--ink-primary)]">
             {formatInr(gstEstimate)}
           </span>
         </div>
-        <div className="border-t border-white/[0.08] pt-2 flex justify-between text-sm font-semibold text-white">
+        <div className="border-t border-[var(--border-subtle)] pt-2 flex justify-between text-sm font-semibold text-[var(--ink-primary)]">
           <span>Total Due at Checkout</span>
-          <span className="tabular-nums text-[#C6A66B]">
+          <span className="tabular-nums text-[var(--color-primary)]">
             {formatInr(totalInr)}/mo
           </span>
         </div>
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-1.5 text-[11px] text-[#969696]">
-          <ShieldCheck className="h-4 w-4 text-[#C6A66B] shrink-0" />
+        <p className="inline-flex items-center gap-1.5 text-[11px] text-[var(--ink-secondary)]">
+          <ShieldCheck className="h-4 w-4 text-[var(--color-primary)] shrink-0" />
           UI Preview only — no real charge is processed in this milestone.
         </p>
         <Button

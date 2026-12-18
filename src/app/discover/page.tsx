@@ -3,16 +3,22 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
+  Bookmark,
   Flame,
+  Heart,
   MapPin,
+  Play,
   Search,
   Sparkles,
   UserCheck,
   UserPlus,
+  Video,
 } from "lucide-react";
 import {
   CREATORS,
   CREATOR_CATEGORIES,
+  FEED_POSTS,
   LAUNCH_CITIES,
   formatCompactNumber,
   formatInr,
@@ -22,15 +28,20 @@ import {
   Avatar,
   Badge,
   Button,
-  DevSampleBanner,
   SkeletonCard,
   VerifiedCrest,
 } from "@/components/ui/Primitives";
 import { EditorialMedia } from "@/components/ui/EditorialMedia";
 
 export default function DiscoverPage() {
-  const { followedUsernames, toggleFollow, openSubscriptionModal } =
-    useAfterdark();
+  const {
+    followedUsernames,
+    toggleFollow,
+    savedPostIds,
+    toggleSave,
+    openSubscriptionModal,
+  } = useAfterdark();
+
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [selectedCity, setSelectedCity] = useState<string>("ALL");
@@ -61,87 +72,87 @@ export default function DiscoverPage() {
   }, [query, selectedCategory, selectedCity, locationConsent, activeTab]);
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-3 mb-2">
-            <DevSampleBanner label="Social Discovery Engine UI" />
-          </div>
-          <h1 className="font-editorial text-4xl sm:text-5xl text-white">
-            Discover Creators
+    <div className="space-y-6">
+      {/* Header bar matching Screenshot 2 */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/feed"
+            aria-label="Back to Home"
+            className="p-1.5 rounded-full hover:bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+          <h1 className="text-base font-bold uppercase tracking-[0.14em] text-[var(--ink-primary)]">
+            Discover
           </h1>
-          <p className="mt-1.5 text-sm text-[#969696] max-w-2xl">
-            Curated across Fashion, Movement, 35mm Film, Visual Art, and Sound
-            — tailored by legitimate interest signals and consent-based city
-            discovery.
-          </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setPreviewSkeleton((v) => !v)}
-          className="self-start md:self-auto rounded-full border border-white/10 bg-[#141414] px-3.5 py-2 text-xs text-[#969696] hover:text-white cursor-pointer"
-        >
-          {previewSkeleton ? "Show Live Cards" : "Preview Skeleton State"}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPreviewSkeleton((v) => !v)}
+            className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+          >
+            {previewSkeleton ? "Show Live" : "Skeletons"}
+          </button>
+        </div>
       </div>
 
-      {/* Search & Controls */}
-      <div className="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col lg:flex-row gap-3">
+      {/* Search & Consent Filters */}
+      <div className="surface-card rounded-2xl p-4 space-y-3">
+        <div className="flex flex-col md:flex-row gap-2.5">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C6A66B]" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--color-primary)]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by creator name, @handle, Mumbai, cinematography…"
-              className="w-full rounded-full border border-white/10 bg-[#080808] pl-11 pr-4 py-3 text-sm text-white placeholder:text-[#969696]/70 focus:border-[#C6A66B] focus:outline-none"
+              placeholder="Search creators, @handles, Mumbai, film, styling…"
+              className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-10 pr-4 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap gap-2">
             {(["ALL", "TRENDING", "NEW"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setActiveTab(t)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-medium border transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium border cursor-pointer ${
                   activeTab === t
-                    ? "border-[#C6A66B] bg-[#C6A66B] text-[#080808]"
-                    : "border-white/10 bg-[#0B0B0B] text-[#969696] hover:text-white"
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
                 }`}
               >
                 {t === "TRENDING" && <Flame className="h-3.5 w-3.5" />}
-                {t === "ALL" ? "All Curated" : t === "TRENDING" ? "Trending" : "New Voices"}
+                {t === "ALL" ? "All" : t === "TRENDING" ? "Trending" : "New"}
               </button>
             ))}
 
             <button
               type="button"
               onClick={() => setLocationConsent((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs border cursor-pointer ${
                 locationConsent
-                  ? "border-[#C6A66B]/45 bg-[#C6A66B]/10 text-[#C6A66B]"
-                  : "border-white/10 bg-[#0B0B0B] text-[#969696]"
+                  ? "border-[var(--color-primary)]/45 bg-[var(--color-primary)]/12 text-[var(--color-primary)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)]"
               }`}
             >
               <MapPin className="h-3.5 w-3.5" />
-              <span>City Filter: {locationConsent ? "On (Consent)" : "Off"}</span>
+              <span>City: {locationConsent ? "Consent On" : "Off"}</span>
             </button>
           </div>
         </div>
 
-        {/* Category + City Chips */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5">
           <button
             type="button"
             onClick={() => setSelectedCategory("ALL")}
-            className={`rounded-full px-3.5 py-1.5 text-xs border cursor-pointer ${
+            className={`rounded-full px-3 py-1.5 text-xs border whitespace-nowrap shrink-0 cursor-pointer ${
               selectedCategory === "ALL"
-                ? "border-white/30 bg-white/10 text-white"
-                : "border-white/[0.06] text-[#969696] hover:text-white"
+                ? "border-[var(--color-primary)] bg-[var(--color-primary)]/14 text-[var(--color-primary)] font-medium"
+                : "border-[var(--border-subtle)] text-[var(--ink-secondary)]"
             }`}
           >
             All Categories
@@ -151,10 +162,10 @@ export default function DiscoverPage() {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`rounded-full px-3.5 py-1.5 text-xs border cursor-pointer ${
+              className={`rounded-full px-3 py-1.5 text-xs border whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedCategory === cat
-                  ? "border-[#C6A66B] bg-[#C6A66B]/12 text-[#C6A66B]"
-                  : "border-white/[0.06] text-[#969696] hover:text-white"
+                  ? "border-[var(--color-primary)] bg-[var(--color-primary)]/14 text-[var(--color-primary)] font-medium"
+                  : "border-[var(--border-subtle)] text-[var(--ink-secondary)]"
               }`}
             >
               {cat}
@@ -163,30 +174,30 @@ export default function DiscoverPage() {
         </div>
 
         {locationConsent && (
-          <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-[#969696] mr-1">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap border-t border-[var(--border-subtle)] pt-2.5">
+            <span className="text-[11px] uppercase tracking-wider text-[var(--ink-muted)] mr-1 whitespace-nowrap shrink-0">
               Cities:
             </span>
             <button
               type="button"
               onClick={() => setSelectedCity("ALL")}
-              className={`rounded-full px-3 py-1 text-xs cursor-pointer ${
+              className={`rounded-full px-2.5 py-1 text-xs whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedCity === "ALL"
-                  ? "bg-white/10 text-white"
-                  : "text-[#969696] hover:text-white"
+                  ? "bg-[var(--bg-elevated)] text-[var(--ink-primary)] font-medium"
+                  : "text-[var(--ink-secondary)]"
               }`}
             >
-              All India Hubs
+              All India
             </button>
             {LAUNCH_CITIES.map((city) => (
               <button
                 key={city}
                 type="button"
                 onClick={() => setSelectedCity(city)}
-                className={`rounded-full px-3 py-1 text-xs cursor-pointer ${
+                className={`rounded-full px-2.5 py-1 text-xs whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedCity === city
-                    ? "bg-[#C6A66B]/20 text-[#C6A66B]"
-                    : "text-[#969696] hover:text-white"
+                    ? "bg-[var(--color-primary)]/16 text-[var(--color-primary)] font-medium"
+                    : "text-[var(--ink-secondary)]"
                 }`}
               >
                 {city}
@@ -196,206 +207,185 @@ export default function DiscoverPage() {
         )}
       </div>
 
-      {/* AI Recommended Spotlight Strip */}
+      {/* 3-Column Visual Discovery Media Grid (Screenshot 2) */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#C6A66B]" />
-            <h2 className="font-editorial text-2xl text-white">
-              AI Recommended For You
-            </h2>
-          </div>
-          <span className="text-xs text-[#969696]">
-            Based on engagement & city preferences
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink-secondary)]">
+            Popular & Featured Media
+          </h2>
+          <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-primary)]">
+            <Sparkles className="h-3.5 w-3.5" />
+            AI Curated Highlights
           </span>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          {CREATORS.slice(0, 2).map((creator) => (
-            <div
-              key={`ai-${creator.id}`}
-              className="surface-card surface-card-hover rounded-2xl p-4 flex flex-col sm:flex-row gap-4 items-stretch"
-            >
-              <EditorialMedia
-                variant={creator.artVariant}
-                className="h-36 sm:h-auto sm:w-44 rounded-xl shrink-0"
-                sublabel={creator.city}
-              />
-              <div className="flex-1 flex flex-col justify-between gap-3">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <Link
-                        href={`/creator/${creator.username}`}
-                        className="font-editorial text-xl text-white hover:text-[#C6A66B] transition-colors"
-                      >
-                        {creator.displayName}
-                      </Link>
-                      {creator.verified && <VerifiedCrest />}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {FEED_POSTS.map((post) => {
+            const saved = savedPostIds.includes(post.id);
+            return (
+              <div
+                key={`tile-${post.id}`}
+                className="group relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)]"
+              >
+                <Link href={`/creator/${post.creatorUsername}`} className="block">
+                  <EditorialMedia
+                    variant={post.artVariant}
+                    className="aspect-[16/10] w-full"
+                  >
+                    {/* Top overlay: Avatar + Name + Time */}
+                    <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Avatar
+                          name={post.creatorName}
+                          artVariant={post.creatorArt}
+                          size="sm"
+                        />
+                        <span className="text-xs font-semibold text-white truncate drop-shadow">
+                          {post.creatorName}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-white/80 shrink-0">
+                        {post.publishedAt}
+                      </span>
                     </div>
-                    {creator.isLive && <Badge variant="live">Live</Badge>}
-                  </div>
-                  <p className="text-xs text-[#C6A66B] mt-0.5">
-                    {creator.aiMatchReason}
-                  </p>
-                  <p className="mt-2 text-xs text-[#969696] line-clamp-2">
-                    {creator.bio}
-                  </p>
-                </div>
 
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs text-[#969696] tabular-nums">
-                    {formatCompactNumber(creator.subscriberCount)} members
-                  </span>
-                  <div className="flex gap-2">
-                    <Link href={`/creator/${creator.username}`}>
-                      <Button variant="surface" size="sm">
-                        Profile
-                      </Button>
-                    </Link>
-                    <Button
-                      variant="gold"
-                      size="sm"
-                      onClick={() => openSubscriptionModal(creator)}
-                    >
-                      Join · {formatInr(creator.tiers[0].priceInr)}
-                    </Button>
-                  </div>
-                </div>
+                    {/* Center Play / Format Icon */}
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#100B12]/65 border border-[#F1B9CB]/35 text-white group-hover:scale-110 transition-transform">
+                        <Play className="h-4 w-4 fill-white ml-0.5" />
+                      </span>
+                    </div>
+
+                    {/* Bottom overlay: Duration + Likes + Bookmark */}
+                    <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-xs text-white/90">
+                      <div className="flex items-center gap-3 tabular-nums">
+                        <span className="inline-flex items-center gap-1">
+                          <Video className="h-3.5 w-3.5 text-[#F1B9CB]" />
+                          {post.durationLabel ?? post.mediaKind}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Heart className="h-3.5 w-3.5 text-[#C02E62]" />
+                          {post.likes}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Save post"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          toggleSave(post.id);
+                        }}
+                        className="p-1 rounded-full hover:bg-black/40 cursor-pointer"
+                      >
+                        <Bookmark
+                          className={`h-3.5 w-3.5 ${
+                            saved ? "fill-[#C02E62] text-[#C02E62]" : "text-white"
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  </EditorialMedia>
+                </Link>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
-      {/* Main Creator Grid */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="font-editorial text-2xl text-white">
-            Creator Directory ({filteredCreators.length})
-          </h2>
-        </div>
+      {/* Creator Directory */}
+      <section className="space-y-3">
+        <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink-secondary)]">
+          Verified Creators ({filteredCreators.length})
+        </h2>
 
         {previewSkeleton ? (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((n) => (
               <SkeletonCard key={n} />
             ))}
           </div>
-        ) : filteredCreators.length === 0 ? (
-          <div className="surface-card rounded-3xl p-12 text-center space-y-3">
-            <p className="font-editorial text-2xl text-white">
-              No creators match those filters
-            </p>
-            <p className="text-xs text-[#969696]">
-              Reset your city or category chips to explore all verified creators.
-            </p>
-            <Button
-              variant="outline-gold"
-              size="sm"
-              onClick={() => {
-                setQuery("");
-                setSelectedCategory("ALL");
-                setSelectedCity("ALL");
-                setActiveTab("ALL");
-              }}
-            >
-              Reset Filters
-            </Button>
-          </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredCreators.map((creator) => {
               const isFollowing = followedUsernames.includes(creator.username);
               return (
                 <article
                   key={creator.id}
-                  className="surface-card surface-card-hover rounded-3xl overflow-hidden flex flex-col"
+                  className="surface-card surface-card-hover rounded-2xl overflow-hidden flex flex-col"
                 >
                   <Link href={`/creator/${creator.username}`} className="block">
                     <EditorialMedia
                       variant={creator.artVariant}
-                      className="h-48"
+                      className="h-32"
                       sublabel={`${creator.city} · ${creator.category}`}
                     >
-                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                      <div className="absolute top-2.5 right-2.5">
                         {creator.isLive ? (
-                          <Badge variant="live">Live Now</Badge>
+                          <Badge variant="live">Live</Badge>
                         ) : creator.isNew ? (
-                          <Badge variant="gold">New Creator</Badge>
-                        ) : (
-                          <Badge variant="neutral">Verified</Badge>
-                        )}
+                          <Badge variant="gold">New</Badge>
+                        ) : null}
                       </div>
                     </EditorialMedia>
                   </Link>
 
-                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <Avatar
-                            name={creator.displayName}
-                            artVariant={creator.artVariant}
-                            isLive={creator.isLive}
-                            verified={creator.verified}
-                          />
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <Link
-                                href={`/creator/${creator.username}`}
-                                className="font-editorial text-xl text-white hover:text-[#C6A66B] transition-colors"
-                              >
-                                {creator.displayName}
-                              </Link>
-                              {creator.verified && <VerifiedCrest />}
-                            </div>
-                            <p className="text-xs text-[#969696]">
-                              @{creator.username}
-                            </p>
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <Avatar
+                          name={creator.displayName}
+                          artVariant={creator.artVariant}
+                          isLive={creator.isLive}
+                          verified={creator.verified}
+                        />
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1">
+                            <Link
+                              href={`/creator/${creator.username}`}
+                              className="font-semibold text-sm text-[var(--ink-primary)] truncate hover:text-[var(--color-primary)]"
+                            >
+                              {creator.displayName}
+                            </Link>
+                            {creator.verified && <VerifiedCrest />}
                           </div>
+                          <p className="text-xs text-[var(--ink-secondary)] truncate">
+                            @{creator.username} ·{" "}
+                            {formatCompactNumber(creator.followerCount)}
+                          </p>
                         </div>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            toggleFollow(creator.username, creator.displayName)
-                          }
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs border transition-colors cursor-pointer ${
-                            isFollowing
-                              ? "border-[#C6A66B]/40 bg-[#C6A66B]/12 text-[#C6A66B]"
-                              : "border-white/15 text-white hover:border-white/35"
-                          }`}
-                        >
-                          {isFollowing ? (
-                            <>
-                              <UserCheck className="h-3.5 w-3.5" />
-                              <span>Following</span>
-                            </>
-                          ) : (
-                            <>
-                              <UserPlus className="h-3.5 w-3.5" />
-                              <span>Follow</span>
-                            </>
-                          )}
-                        </button>
                       </div>
 
-                      <p className="text-xs leading-relaxed text-[#969696] line-clamp-2">
-                        {creator.bio}
-                      </p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          toggleFollow(creator.username, creator.displayName)
+                        }
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] border cursor-pointer shrink-0 ${
+                          isFollowing
+                            ? "border-[var(--color-primary)]/40 bg-[var(--color-primary)]/12 text-[var(--color-primary)]"
+                            : "border-[var(--border-subtle)] text-[var(--ink-secondary)]"
+                        }`}
+                      >
+                        {isFollowing ? (
+                          <UserCheck className="h-3 w-3" />
+                        ) : (
+                          <UserPlus className="h-3 w-3" />
+                        )}
+                        <span>{isFollowing ? "Following" : "Follow"}</span>
+                      </button>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-white/[0.08] pt-3.5">
-                      <div className="text-xs text-[#969696] tabular-nums">
-                        <span className="text-white font-medium">
-                          {formatCompactNumber(creator.followerCount)}
-                        </span>{" "}
-                        followers · From{" "}
-                        <span className="text-[#C6A66B] font-medium">
+                    <p className="text-xs text-[var(--ink-secondary)] line-clamp-2">
+                      {creator.bio}
+                    </p>
+
+                    <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
+                      <span className="text-xs text-[var(--ink-muted)] tabular-nums">
+                        From{" "}
+                        <strong className="text-[var(--ink-primary)]">
                           {formatInr(creator.tiers[0].priceInr)}/mo
-                        </span>
-                      </div>
+                        </strong>
+                      </span>
                       <Button
                         variant="gold"
                         size="sm"
