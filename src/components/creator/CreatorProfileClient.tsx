@@ -194,9 +194,9 @@ export function CreatorProfileClient({ username }: { username: string }) {
               )}
               <Link
                 href="/messages"
-                className="inline-flex items-center gap-1 text-[var(--color-primary)] hover:underline"
+                className="inline-flex items-center gap-1 text-[var(--ink-primary)] hover:text-[var(--color-primary)] transition-colors"
               >
-                <MessageSquare className="h-3 w-3" />
+                <MessageSquare className="h-3 w-3 text-[var(--color-primary)]" />
                 Direct Message
               </Link>
               <button

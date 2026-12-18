@@ -142,17 +142,17 @@ function SuggestionsRail() {
           {/* Discovery Promo Banner */}
           <Link
             href="/discover"
-            className="group relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-gradient-to-br from-[#671E3C] via-[#24101D] to-[#C02E62]/70 p-5 flex items-center justify-between"
+            className="group relative rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-gradient-to-br from-[#25131E] via-[#171019] to-[#3B1A2B] p-5 flex items-center justify-between"
           >
             <div>
-              <p className="text-[10px] uppercase tracking-[0.24em] text-[#F1B9CB]">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-[#DFB9C7]">
                 Afterdark Curated
               </p>
-              <p className="mt-1 font-editorial text-2xl tracking-[0.08em] text-white">
+              <p className="mt-1 font-editorial text-2xl tracking-[0.08em] text-[#F5EFF2]">
                 DISCOVERY
               </p>
             </div>
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 border border-[#F1B9CB]/40 text-white group-hover:scale-105 transition-transform">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 border border-white/20 text-white group-hover:scale-105 transition-transform">
               <Play className="h-4 w-4 fill-white ml-0.5" />
             </span>
           </Link>
@@ -340,12 +340,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       className={cn(
                         "flex items-center justify-between rounded-full px-3.5 py-2.5 text-sm transition-all",
                         active
-                          ? "bg-[var(--bg-elevated)] text-[var(--color-primary)] font-semibold"
+                          ? "bg-[var(--bg-elevated)] text-[var(--ink-primary)] font-semibold"
                           : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]/60"
                       )}
                     >
                       <span className="flex items-center gap-3.5">
-                        <Icon className="h-[18px] w-[18px]" />
+                        <Icon
+                          className={cn(
+                            "h-[18px] w-[18px]",
+                            active && "text-[var(--color-primary)]"
+                          )}
+                        />
                         <span>{item.label}</span>
                       </span>
                       {item.badge && (

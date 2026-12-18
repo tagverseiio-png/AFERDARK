@@ -154,31 +154,31 @@ export default function CreatorStudioPage() {
                   <AreaChart data={CREATOR_ANALYTICS_SERIES}>
                     <defs>
                       <linearGradient id="crimsonFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#C02E62" stopOpacity={0.4} />
-                        <stop offset="100%" stopColor="#C02E62" stopOpacity={0.0} />
+                        <stop offset="0%" stopColor="#A63D62" stopOpacity={0.28} />
+                        <stop offset="100%" stopColor="#A63D62" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid stroke="rgba(192,46,98,0.14)" vertical={false} />
-                    <XAxis dataKey="month" stroke="#9B7D8B" fontSize={11} />
+                    <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <XAxis dataKey="month" stroke="#9E8F97" fontSize={11} />
                     <YAxis
-                      stroke="#9B7D8B"
+                      stroke="#9E8F97"
                       fontSize={11}
                       tickFormatter={(v) => `₹${Math.round(Number(v) / 1000)}k`}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#24101D",
-                        border: "1px solid rgba(241,185,203,0.3)",
+                        backgroundColor: "#171119",
+                        border: "1px solid rgba(223,185,199,0.2)",
                         borderRadius: "12px",
-                        color: "#FFF7FA",
+                        color: "#F5EFF2",
                         fontSize: "12px",
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="mrr"
-                      stroke="#C02E62"
-                      strokeWidth={2.2}
+                      stroke="#A63D62"
+                      strokeWidth={2}
                       fill="url(#crimsonFill)"
                     />
                   </AreaChart>

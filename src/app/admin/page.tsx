@@ -374,33 +374,33 @@ export default function AdminControlPanelPage() {
               <div className="h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={ADMIN_REVENUE_SERIES}>
-                    <CartesianGrid stroke="rgba(192,46,98,0.14)" vertical={false} />
-                    <XAxis dataKey="month" stroke="#9B7D8B" fontSize={11} />
+                    <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <XAxis dataKey="month" stroke="#9E8F97" fontSize={11} />
                     <YAxis
-                      stroke="#9B7D8B"
+                      stroke="#9E8F97"
                       fontSize={11}
                       tickFormatter={(v) => `₹${Math.round(Number(v) / 100000)}L`}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#24101D",
-                        border: "1px solid rgba(241,185,203,0.3)",
+                        backgroundColor: "#171119",
+                        border: "1px solid rgba(223,185,199,0.2)",
                         borderRadius: "12px",
-                        color: "#FFF7FA",
+                        color: "#F5EFF2",
                         fontSize: "12px",
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="gtv"
-                      stroke="#671E3C"
-                      fill="rgba(103,30,60,0.22)"
+                      stroke="#593A48"
+                      fill="rgba(89,58,72,0.14)"
                     />
                     <Area
                       type="monotone"
                       dataKey="platformRev"
-                      stroke="#C02E62"
-                      fill="rgba(192,46,98,0.28)"
+                      stroke="#A63D62"
+                      fill="rgba(166,61,98,0.18)"
                     />
                   </AreaChart>
                 </ResponsiveContainer>

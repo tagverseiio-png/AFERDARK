@@ -17,46 +17,46 @@ const PALETTES: Record<
   { bg: string; glow1: string; glow2: string; stroke: string }
 > = {
   "obsidian-gold": {
-    bg: "#160B14",
-    glow1: "rgba(192, 46, 98, 0.38)",
-    glow2: "rgba(103, 30, 60, 0.35)",
-    stroke: "rgba(241, 185, 203, 0.35)",
+    bg: "#130E15",
+    glow1: "rgba(166, 61, 98, 0.16)",
+    glow2: "rgba(78, 30, 52, 0.18)",
+    stroke: "rgba(223, 185, 199, 0.18)",
   },
   "velvet-silhouette": {
-    bg: "#190B16",
-    glow1: "rgba(241, 185, 203, 0.24)",
-    glow2: "rgba(192, 46, 98, 0.32)",
-    stroke: "rgba(241, 185, 203, 0.25)",
+    bg: "#150F16",
+    glow1: "rgba(223, 185, 199, 0.11)",
+    glow2: "rgba(166, 61, 98, 0.14)",
+    stroke: "rgba(223, 185, 199, 0.14)",
   },
   "architectural-amber": {
-    bg: "#1D0E18",
-    glow1: "rgba(192, 46, 98, 0.32)",
-    glow2: "rgba(241, 185, 203, 0.2)",
-    stroke: "rgba(241, 185, 203, 0.32)",
+    bg: "#161017",
+    glow1: "rgba(166, 61, 98, 0.15)",
+    glow2: "rgba(223, 185, 199, 0.1)",
+    stroke: "rgba(223, 185, 199, 0.16)",
   },
   "monochrome-studio": {
-    bg: "#130D14",
-    glow1: "rgba(241, 185, 203, 0.2)",
-    glow2: "rgba(103, 30, 60, 0.28)",
-    stroke: "rgba(241, 185, 203, 0.22)",
+    bg: "#120F14",
+    glow1: "rgba(223, 185, 199, 0.1)",
+    glow2: "rgba(78, 30, 52, 0.14)",
+    stroke: "rgba(255, 255, 255, 0.12)",
   },
   "noir-emerald": {
-    bg: "#120A14",
-    glow1: "rgba(103, 30, 60, 0.42)",
-    glow2: "rgba(192, 46, 98, 0.25)",
-    stroke: "rgba(241, 185, 203, 0.28)",
+    bg: "#110D14",
+    glow1: "rgba(78, 30, 52, 0.2)",
+    glow2: "rgba(166, 61, 98, 0.12)",
+    stroke: "rgba(223, 185, 199, 0.14)",
   },
   "crimson-dusk": {
-    bg: "#1E0B16",
-    glow1: "rgba(192, 46, 98, 0.44)",
-    glow2: "rgba(103, 30, 60, 0.32)",
-    stroke: "rgba(241, 185, 203, 0.36)",
+    bg: "#170F16",
+    glow1: "rgba(166, 61, 98, 0.18)",
+    glow2: "rgba(78, 30, 52, 0.16)",
+    stroke: "rgba(223, 185, 199, 0.18)",
   },
   "champagne-prism": {
-    bg: "#1A0D18",
-    glow1: "rgba(241, 185, 203, 0.28)",
-    glow2: "rgba(192, 46, 98, 0.34)",
-    stroke: "rgba(241, 185, 203, 0.4)",
+    bg: "#140F16",
+    glow1: "rgba(223, 185, 199, 0.14)",
+    glow2: "rgba(166, 61, 98, 0.15)",
+    stroke: "rgba(223, 185, 199, 0.18)",
   },
 };
 
@@ -81,8 +81,8 @@ export function EditorialMedia({
         }`}
         style={{
           backgroundImage: `
-            radial-gradient(circle at 72% 24%, ${palette.glow1}, transparent 56%),
-            radial-gradient(circle at 22% 82%, ${palette.glow2}, transparent 60%)
+            radial-gradient(circle at 72% 24%, ${palette.glow1}, transparent 58%),
+            radial-gradient(circle at 22% 82%, ${palette.glow2}, transparent 62%)
           `,
         }}
       />
@@ -90,7 +90,7 @@ export function EditorialMedia({
       <svg
         viewBox="0 0 400 300"
         preserveAspectRatio="xMidYMid slice"
-        className={`absolute inset-0 h-full w-full opacity-55 ${
+        className={`absolute inset-0 h-full w-full opacity-40 ${
           blurred ? "blur-md" : ""
         }`}
         aria-hidden="true"
@@ -101,7 +101,7 @@ export function EditorialMedia({
           r="92"
           fill="none"
           stroke={palette.stroke}
-          strokeWidth="0.8"
+          strokeWidth="0.7"
         />
         <circle
           cx="285"
@@ -116,22 +116,22 @@ export function EditorialMedia({
           d="M 40 260 Q 150 130 340 210"
           fill="none"
           stroke={palette.stroke}
-          strokeWidth="0.8"
+          strokeWidth="0.7"
         />
       </svg>
 
-      <div className="absolute inset-0 bg-gradient-to-t from-[#100B12]/90 via-transparent to-[#100B12]/25" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B10]/85 via-transparent to-[#0E0B10]/20" />
 
       {(label || sublabel) && !blurred && (
         <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between pointer-events-none">
           <div>
             {sublabel && (
-              <p className="text-[10px] uppercase tracking-[0.22em] text-[#F1B9CB]">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[#DFB9C7]">
                 {sublabel}
               </p>
             )}
             {label && (
-              <p className="font-editorial text-lg text-white leading-tight">
+              <p className="font-editorial text-lg text-[#F5EFF2] leading-tight">
                 {label}
               </p>
             )}
