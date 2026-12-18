@@ -19,6 +19,7 @@ import {
   MessageSquare,
   Moon,
   MoreHorizontal,
+  Palette,
   Play,
   Plus,
   Radio,
@@ -34,7 +35,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { useAfterdark } from "@/context/AfterdarkContext";
+import { PALETTE_OPTIONS, useAfterdark } from "@/context/AfterdarkContext";
 import { CREATORS, formatInr } from "@/mocks/afterdark-data";
 import type { UserRole } from "@/types/afterdark";
 import { SubscriptionModal } from "@/components/modals/SubscriptionModal";
@@ -261,6 +262,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const {
     theme,
     toggleTheme,
+    palette,
+    setPalette,
     role,
     setRole,
     toasts,
@@ -578,7 +581,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   { href: "/live", label: "Live Experiences", icon: Radio },
                   { href: "/billing", label: "Your cards (to subscribe)", icon: Wallet },
                   { href: "/studio", label: "Creator Studio (to earn)", icon: Sparkles },
-                  { href: "/auth", label: "Settings & KYC", icon: Settings },
+                  { href: "/settings", label: "Settings & Palettes", icon: Settings },
+                  { href: "/auth", label: "Security & KYC", icon: Lock },
                   { href: "/admin", label: "Admin Control Panel", icon: LayoutDashboard },
                 ].map((link) => {
                   const Icon = link.icon;
@@ -596,8 +600,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 })}
               </div>
 
-              {/* Light / Dark Mode Switcher (Screenshot 9 highlight) */}
-              <div className="border-t border-[var(--border-subtle)] pt-4 space-y-2">
+              {/* Light / Dark Mode + Quick Palette Picker */}
+              <div className="border-t border-[var(--border-subtle)] pt-4 space-y-2.5">
                 <button
                   type="button"
                   onClick={toggleTheme}
@@ -610,13 +614,50 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       <Moon className="h-4 w-4" />
                     )}
                     <span>
-                      {theme === "dark" ? "Light mode" : "Midnight dark mode"}
+                      {theme === "dark" ? "Light mode" : "Dark mode"}
                     </span>
                   </span>
                   <span className="text-[11px] uppercase tracking-wider">
                     Active: {theme}
                   </span>
                 </button>
+
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] text-[var(--ink-secondary)]">
+                    <span className="flex items-center gap-1.5">
+                      <Palette className="h-3.5 w-3.5 text-[var(--color-primary)]" />
+                      Palette
+                    </span>
+                    <Link
+                      href="/settings"
+                      onClick={() => setMoreOpen(false)}
+                      className="text-[var(--color-primary)] hover:underline"
+                    >
+                      All settings
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {PALETTE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setPalette(opt.id)}
+                        className={cn(
+                          "flex items-center gap-2 rounded-lg px-2 py-1.5 text-[11px] border cursor-pointer truncate",
+                          palette === opt.id
+                            ? "border-[var(--color-primary)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] font-semibold"
+                            : "border-[var(--border-subtle)] text-[var(--ink-secondary)]"
+                        )}
+                      >
+                        <span
+                          className="h-2.5 w-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: opt.swatches[3] }}
+                        />
+                        <span className="truncate">{opt.name.split(" ")[0]}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] text-[var(--ink-secondary)]">

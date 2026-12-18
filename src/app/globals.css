@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
+/* =========================================================
+   PALETTE 1 (DEFAULT): MIDNIGHT SEDUCTION (Subtle)
+   ========================================================= */
 :root,
-html[data-theme="dark"] {
+html[data-palette="midnight-seduction"][data-theme="dark"] {
   --bg-canvas: #0e0b10;
   --bg-rail: #110d14;
   --bg-card: #171119;
@@ -28,7 +31,7 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
-html[data-theme="light"] {
+html[data-palette="midnight-seduction"][data-theme="light"] {
   --bg-canvas: #faf8f9;
   --bg-rail: #ffffff;
   --bg-card: #ffffff;
@@ -52,6 +55,177 @@ html[data-theme="light"] {
 
   --skeleton-a: #f3ecef;
   --skeleton-b: #eadfe4;
+  color-scheme: light;
+}
+
+/* =========================================================
+   PALETTE 2: OBSIDIAN GOLD (#090A0B #191A1D #35302A #B18A4A #E7D5AD)
+   ========================================================= */
+html[data-palette="obsidian-gold"][data-theme="dark"] {
+  --bg-canvas: #090a0b;
+  --bg-rail: #0d0e10;
+  --bg-card: #151619;
+  --bg-elevated: #1f1e1c;
+  --bg-input: #101113;
+  --bg-glass: rgba(13, 14, 16, 0.88);
+
+  --ink-primary: #f6f3ed;
+  --ink-secondary: #9c968d;
+  --ink-muted: #706b63;
+
+  --color-primary: #b18a4a;
+  --color-primary-hover: #c09958;
+  --color-secondary: #35302a;
+  --color-accent: #e7d5ad;
+  --color-accent-ink: #090a0b;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(231, 213, 173, 0.2);
+  --border-primary: rgba(177, 138, 74, 0.4);
+
+  --skeleton-a: #151619;
+  --skeleton-b: #22211e;
+  color-scheme: dark;
+}
+
+html[data-palette="obsidian-gold"][data-theme="light"] {
+  --bg-canvas: #faf9f6;
+  --bg-rail: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f2ede3;
+  --bg-input: #f6f3ec;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --ink-primary: #141311;
+  --ink-secondary: #635c52;
+  --ink-muted: #8a8277;
+
+  --color-primary: #9c7638;
+  --color-primary-hover: #85632c;
+  --color-secondary: #35302a;
+  --color-accent: #e7d5ad;
+  --color-accent-ink: #35302a;
+
+  --border-subtle: rgba(25, 26, 29, 0.09);
+  --border-strong: rgba(53, 48, 42, 0.18);
+  --border-primary: rgba(156, 118, 56, 0.4);
+
+  --skeleton-a: #f2ede3;
+  --skeleton-b: #e6dfd1;
+  color-scheme: light;
+}
+
+/* =========================================================
+   PALETTE 3: DARK AMETHYST (#0C0914 #1C1530 #42265F #9256C7 #D2B5F1)
+   ========================================================= */
+html[data-palette="dark-amethyst"][data-theme="dark"] {
+  --bg-canvas: #0c0914;
+  --bg-rail: #100c1a;
+  --bg-card: #161124;
+  --bg-elevated: #221938;
+  --bg-input: #110d1c;
+  --bg-glass: rgba(16, 12, 26, 0.88);
+
+  --ink-primary: #f4effa;
+  --ink-secondary: #9c92ad;
+  --ink-muted: #706782;
+
+  --color-primary: #8650b6;
+  --color-primary-hover: #9660c7;
+  --color-secondary: #42265f;
+  --color-accent: #d2b5f1;
+  --color-accent-ink: #0c0914;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(210, 181, 241, 0.2);
+  --border-primary: rgba(134, 80, 182, 0.4);
+
+  --skeleton-a: #161124;
+  --skeleton-b: #221938;
+  color-scheme: dark;
+}
+
+html[data-palette="dark-amethyst"][data-theme="light"] {
+  --bg-canvas: #f9f7fc;
+  --bg-rail: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #efeaf7;
+  --bg-input: #f4f0fa;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --ink-primary: #14101d;
+  --ink-secondary: #5d5172;
+  --ink-muted: #847899;
+
+  --color-primary: #7945a8;
+  --color-primary-hover: #663791;
+  --color-secondary: #42265f;
+  --color-accent: #d2b5f1;
+  --color-accent-ink: #42265f;
+
+  --border-subtle: rgba(28, 21, 48, 0.09);
+  --border-strong: rgba(66, 38, 95, 0.18);
+  --border-primary: rgba(121, 69, 168, 0.38);
+
+  --skeleton-a: #efeaf7;
+  --skeleton-b: #e2daf0;
+  color-scheme: light;
+}
+
+/* =========================================================
+   PALETTE 4: CRIMSON DESIRE (#0B0809 #201012 #5B111A #B51F32 #F05A66)
+   ========================================================= */
+html[data-palette="crimson-desire"][data-theme="dark"] {
+  --bg-canvas: #0b0809;
+  --bg-rail: #100b0c;
+  --bg-card: #180f11;
+  --bg-elevated: #241417;
+  --bg-input: #120b0d;
+  --bg-glass: rgba(16, 11, 12, 0.88);
+
+  --ink-primary: #f7eff0;
+  --ink-secondary: #a18e91;
+  --ink-muted: #766467;
+
+  --color-primary: #a82939;
+  --color-primary-hover: #b93647;
+  --color-secondary: #5b111a;
+  --color-accent: #e5828b;
+  --color-accent-ink: #0b0809;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(240, 90, 102, 0.2);
+  --border-primary: rgba(168, 41, 57, 0.4);
+
+  --skeleton-a: #180f11;
+  --skeleton-b: #26161a;
+  color-scheme: dark;
+}
+
+html[data-palette="crimson-desire"][data-theme="light"] {
+  --bg-canvas: #fbf8f8;
+  --bg-rail: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f5eaeb;
+  --bg-input: #f8f1f2;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --ink-primary: #170e10;
+  --ink-secondary: #6c4c51;
+  --ink-muted: #8f7276;
+
+  --color-primary: #a82939;
+  --color-primary-hover: #8f202e;
+  --color-secondary: #5b111a;
+  --color-accent: #f0b8bd;
+  --color-accent-ink: #5b111a;
+
+  --border-subtle: rgba(32, 16, 18, 0.09);
+  --border-strong: rgba(91, 17, 26, 0.18);
+  --border-primary: rgba(168, 41, 57, 0.38);
+
+  --skeleton-a: #f5eaeb;
+  --skeleton-b: #ebdadd;
   color-scheme: light;
 }
 
@@ -85,7 +259,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(166, 61, 98, 0.24);
+  background-color: color-mix(in srgb, var(--color-primary) 26%, transparent);
   color: var(--ink-primary);
 }
 
@@ -99,12 +273,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(166, 61, 98, 0.28);
+  background: color-mix(in srgb, var(--color-primary) 32%, transparent);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a63d62;
+  background: var(--color-primary);
 }
 
 .font-editorial {
@@ -159,7 +333,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #a63d62;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
