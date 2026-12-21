@@ -175,6 +175,7 @@ export default function MessagesPage() {
                 <Avatar
                   name={thread.participantName}
                   artVariant={thread.participantArt}
+                  imageUrl={thread.participantAvatarUrl}
                   verified={thread.verified}
                 />
                 <div className="flex-1 min-w-0">
@@ -231,6 +232,7 @@ export default function MessagesPage() {
                 <Avatar
                   name={activeThread.participantName}
                   artVariant={activeThread.participantArt}
+                  imageUrl={activeThread.participantAvatarUrl}
                   size="sm"
                 />
                 <div className="min-w-0">

@@ -117,12 +117,14 @@ const AVATAR_GRADIENTS: Record<ArtVariant, string> = {
 export function Avatar({
   name,
   artVariant = "obsidian-gold",
+  imageUrl,
   size = "md",
   isLive,
   verified,
 }: {
   name: string;
   artVariant?: ArtVariant;
+  imageUrl?: string;
   size?: "sm" | "md" | "lg" | "xl";
   isLive?: boolean;
   verified?: boolean;
@@ -145,7 +147,7 @@ export function Avatar({
     <div className="relative inline-flex shrink-0">
       <div
         className={cn(
-          "flex items-center justify-center rounded-full bg-gradient-to-br font-editorial font-semibold tracking-wider text-[#F5EFF2] border",
+          "overflow-hidden flex items-center justify-center rounded-full bg-gradient-to-br font-editorial font-semibold tracking-wider text-[#F5EFF2] border",
           AVATAR_GRADIENTS[artVariant],
           isLive
             ? "border-[var(--color-primary)]/80 ring-1 ring-[var(--color-accent)]/25"
@@ -153,7 +155,16 @@ export function Avatar({
           sizes[size]
         )}
       >
-        {initials}
+        {imageUrl ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={imageUrl}
+            alt={name}
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          initials
+        )}
       </div>
       {isLive && (
         <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#983457] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-widest text-white">

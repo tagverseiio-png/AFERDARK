@@ -172,6 +172,8 @@ function SuggestionsRail() {
                 <Link href={`/creator/${creator.username}`} className="block">
                   <EditorialMedia
                     variant={creator.artVariant}
+                    imageUrl={creator.coverUrl}
+                    alt={creator.displayName}
                     className="h-28 w-full"
                   >
                     <div className="absolute top-2.5 left-2.5">
@@ -187,6 +189,7 @@ function SuggestionsRail() {
                     <Avatar
                       name={creator.displayName}
                       artVariant={creator.artVariant}
+                      imageUrl={creator.avatarUrl}
                       size="md"
                       isLive={creator.isLive}
                     />

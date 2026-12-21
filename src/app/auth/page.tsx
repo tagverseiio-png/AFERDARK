@@ -67,6 +67,8 @@ export default function AuthPage() {
       <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-10 border-r border-[var(--border-subtle)] overflow-hidden">
         <EditorialMedia
           variant="obsidian-gold"
+          imageUrl="/images/aanya-editorial.jpg"
+          alt="AFTERDARK editorial"
           className="absolute inset-0 h-full w-full"
         />
         <div className="relative z-10 flex items-center justify-between">

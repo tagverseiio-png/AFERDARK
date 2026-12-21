@@ -105,6 +105,8 @@ export default function CommunitiesPage() {
           <div className="surface-card rounded-2xl overflow-hidden">
             <EditorialMedia
               variant={active.artVariant}
+              imageUrl={active.coverUrl}
+              alt={active.name}
               className="h-40"
               sublabel={`${active.requiredTier} Membership Lounge`}
               label={active.name}

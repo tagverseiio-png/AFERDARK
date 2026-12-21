@@ -105,6 +105,7 @@ export default function FeedPage() {
                   <Avatar
                     name={creator.displayName}
                     artVariant={creator.artVariant}
+                    imageUrl={creator.avatarUrl}
                     size="md"
                     isLive={creator.isLive}
                   />
@@ -224,7 +225,12 @@ export default function FeedPage() {
               className="w-64 shrink-0 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)]"
             >
               <Link href={`/creator/${creator.username}`} className="block">
-                <EditorialMedia variant={creator.artVariant} className="h-24">
+                <EditorialMedia
+                  variant={creator.artVariant}
+                  imageUrl={creator.coverUrl}
+                  alt={creator.displayName}
+                  className="h-24"
+                >
                   <div className="absolute top-2 left-2">
                     <span className="rounded-md bg-[#100B12]/75 border border-[#F1B9CB]/25 px-2 py-0.5 text-[10px] font-medium text-[#F1B9CB]">
                       From {formatInr(creator.tiers[0].priceInr)}
@@ -237,6 +243,7 @@ export default function FeedPage() {
                   <Avatar
                     name={creator.displayName}
                     artVariant={creator.artVariant}
+                    imageUrl={creator.avatarUrl}
                     size="sm"
                     isLive={creator.isLive}
                   />
@@ -290,6 +297,7 @@ export default function FeedPage() {
                   <Avatar
                     name={post.creatorName}
                     artVariant={post.creatorArt}
+                    imageUrl={post.creatorAvatarUrl}
                     verified={post.creatorVerified}
                   />
                   <div className="min-w-0">
@@ -350,6 +358,8 @@ export default function FeedPage() {
               <div className="relative">
                 <EditorialMedia
                   variant={post.artVariant}
+                  imageUrl={post.imageUrl}
+                  alt={post.title}
                   blurred={!unlocked}
                   className={`${post.aspectClass ?? "aspect-video"} w-full max-h-[480px]`}
                   sublabel={`${post.mediaKind}${post.durationLabel ? ` · ${post.durationLabel}` : ""}`}
@@ -507,6 +517,8 @@ export default function FeedPage() {
             <div className="md:col-span-7">
               <EditorialMedia
                 variant={viewerPost.artVariant}
+                imageUrl={viewerPost.imageUrl}
+                alt={viewerPost.title}
                 className="aspect-[4/5] rounded-2xl w-full"
                 sublabel={viewerPost.creatorCity}
                 label={viewerPost.creatorName}

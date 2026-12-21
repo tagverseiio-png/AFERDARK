@@ -63,6 +63,8 @@ export interface CreatorProfile {
   followerCount: number;
   subscriberCount: number;
   artVariant: ArtVariant;
+  avatarUrl?: string;
+  coverUrl?: string;
   accentLabel: string;
   isLive?: boolean;
   isTrending?: boolean;
@@ -84,10 +86,12 @@ export interface FeedPost {
   creatorCity: LaunchCity;
   creatorVerified: boolean;
   creatorArt: ArtVariant;
+  creatorAvatarUrl?: string;
   title: string;
   caption: string;
   mediaKind: MediaKind;
   artVariant: ArtVariant;
+  imageUrl?: string;
   durationLabel?: string;
   aspectClass?: "aspect-[4/5]" | "aspect-video" | "aspect-[9/14]" | "aspect-[16/10]";
   accessLevel: AccessLevel;
@@ -110,6 +114,7 @@ export interface ActiveSubscription {
   creatorName: string;
   creatorCategory: CreatorCategory;
   creatorArt: ArtVariant;
+  creatorAvatarUrl?: string;
   tierName: "Basic" | "Premium" | "VIP";
   priceInr: number;
   status: "ACTIVE" | "EXPIRING" | "PAST_DUE" | "CANCELLED";
@@ -122,6 +127,7 @@ export interface MessageThread {
   participantName: string;
   participantHandle: string;
   participantArt: ArtVariant;
+  participantAvatarUrl?: string;
   verified: boolean;
   isRequest?: boolean;
   permissionNote: string;
@@ -145,6 +151,7 @@ export interface CommunitySpace {
   requiredTier: "Basic" | "Premium" | "VIP";
   memberCount: number;
   artVariant: ArtVariant;
+  coverUrl?: string;
   pinnedAnnouncement: string;
   recentPosts: {
     id: string;
@@ -170,6 +177,7 @@ export interface LiveSession {
   registeredCount: number;
   accessLevel: "FOLLOWERS" | "PREMIUM" | "VIP";
   artVariant: ArtVariant;
+  coverUrl?: string;
   recordingAllowed: boolean;
 }
 

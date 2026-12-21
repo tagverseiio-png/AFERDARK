@@ -93,6 +93,8 @@ export function CreatorProfileClient({ username }: { username: string }) {
       >
         <EditorialMedia
           variant={creator.artVariant}
+          imageUrl={creator.coverUrl}
+          alt={creator.displayName}
           className="h-44 sm:h-52 w-full"
         >
           <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between">
@@ -120,6 +122,7 @@ export function CreatorProfileClient({ username }: { username: string }) {
               <Avatar
                 name={creator.displayName}
                 artVariant={creator.artVariant}
+                imageUrl={creator.avatarUrl}
                 size="xl"
                 isLive={creator.isLive}
                 verified={creator.verified}
@@ -287,6 +290,8 @@ export function CreatorProfileClient({ username }: { username: string }) {
                     >
                       <EditorialMedia
                         variant={post.artVariant}
+                        imageUrl={post.imageUrl}
+                        alt={post.title}
                         blurred={locked}
                         className="h-44"
                         sublabel={post.mediaKind}

@@ -5,6 +5,8 @@ import type { ArtVariant } from "@/types/afterdark";
 
 interface EditorialMediaProps {
   variant: ArtVariant;
+  imageUrl?: string;
+  alt?: string;
   className?: string;
   label?: string;
   sublabel?: string;
@@ -62,6 +64,8 @@ const PALETTES: Record<
 
 export function EditorialMedia({
   variant,
+  imageUrl,
+  alt,
   className = "",
   label,
   sublabel,
@@ -75,63 +79,77 @@ export function EditorialMedia({
       className={`relative overflow-hidden select-none ${className}`}
       style={{ backgroundColor: palette.bg }}
     >
-      <div
-        className={`absolute inset-0 transition-transform duration-700 ${
-          blurred ? "scale-110 blur-xl opacity-65" : ""
-        }`}
-        style={{
-          backgroundImage: `
-            radial-gradient(circle at 72% 24%, ${palette.glow1}, transparent 58%),
-            radial-gradient(circle at 22% 82%, ${palette.glow2}, transparent 62%)
-          `,
-        }}
-      />
+      {imageUrl ? (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={imageUrl}
+          alt={alt ?? label ?? sublabel ?? "AFTERDARK editorial visual"}
+          loading="lazy"
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ${
+            blurred ? "scale-110 blur-xl opacity-65" : ""
+          }`}
+        />
+      ) : (
+        <>
+          <div
+            className={`absolute inset-0 transition-transform duration-700 ${
+              blurred ? "scale-110 blur-xl opacity-65" : ""
+            }`}
+            style={{
+              backgroundImage: `
+                radial-gradient(circle at 72% 24%, ${palette.glow1}, transparent 58%),
+                radial-gradient(circle at 22% 82%, ${palette.glow2}, transparent 62%)
+              `,
+            }}
+          />
 
-      <svg
-        viewBox="0 0 400 300"
-        preserveAspectRatio="xMidYMid slice"
-        className={`absolute inset-0 h-full w-full opacity-40 ${
-          blurred ? "blur-md" : ""
-        }`}
-        aria-hidden="true"
-      >
-        <circle
-          cx="285"
-          cy="86"
-          r="92"
-          fill="none"
-          stroke={palette.stroke}
-          strokeWidth="0.7"
-        />
-        <circle
-          cx="285"
-          cy="86"
-          r="56"
-          fill="none"
-          stroke={palette.stroke}
-          strokeWidth="0.5"
-          strokeDasharray="3 5"
-        />
-        <path
-          d="M 40 260 Q 150 130 340 210"
-          fill="none"
-          stroke={palette.stroke}
-          strokeWidth="0.7"
-        />
-      </svg>
+          <svg
+            viewBox="0 0 400 300"
+            preserveAspectRatio="xMidYMid slice"
+            className={`absolute inset-0 h-full w-full opacity-40 ${
+              blurred ? "blur-md" : ""
+            }`}
+            aria-hidden="true"
+          >
+            <circle
+              cx="285"
+              cy="86"
+              r="92"
+              fill="none"
+              stroke={palette.stroke}
+              strokeWidth="0.7"
+            />
+            <circle
+              cx="285"
+              cy="86"
+              r="56"
+              fill="none"
+              stroke={palette.stroke}
+              strokeWidth="0.5"
+              strokeDasharray="3 5"
+            />
+            <path
+              d="M 40 260 Q 150 130 340 210"
+              fill="none"
+              stroke={palette.stroke}
+              strokeWidth="0.7"
+            />
+          </svg>
+        </>
+      )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B10]/85 via-transparent to-[#0E0B10]/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0E0B10]/85 via-black/10 to-[#0E0B10]/25" />
 
       {(label || sublabel) && !blurred && (
         <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between pointer-events-none">
           <div>
             {sublabel && (
-              <p className="text-[10px] uppercase tracking-[0.22em] text-[#DFB9C7]">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[#DFB9C7] drop-shadow">
                 {sublabel}
               </p>
             )}
             {label && (
-              <p className="font-editorial text-lg text-[#F5EFF2] leading-tight">
+              <p className="font-editorial text-lg text-[#F5EFF2] leading-tight drop-shadow">
                 {label}
               </p>
             )}

@@ -53,6 +53,7 @@ function SubscriptionModalContent({
           <Avatar
             name={creator.displayName}
             artVariant={creator.artVariant}
+            imageUrl={creator.avatarUrl}
             size="md"
             verified={creator.verified}
           />

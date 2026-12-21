@@ -236,6 +236,8 @@ export default function DiscoverPage() {
                 <Link href={`/creator/${post.creatorUsername}`} className="block">
                   <EditorialMedia
                     variant={post.artVariant}
+                    imageUrl={post.imageUrl}
+                    alt={post.title}
                     className="aspect-[16/10] w-full"
                   >
                     {/* Top overlay: Avatar + Name + Time */}
@@ -244,6 +246,7 @@ export default function DiscoverPage() {
                         <Avatar
                           name={post.creatorName}
                           artVariant={post.creatorArt}
+                          imageUrl={post.creatorAvatarUrl}
                           size="sm"
                         />
                         <span className="text-xs font-semibold text-white truncate drop-shadow">
@@ -330,6 +333,8 @@ export default function DiscoverPage() {
                   <Link href={`/creator/${creator.username}`} className="block">
                     <EditorialMedia
                       variant={creator.artVariant}
+                      imageUrl={creator.coverUrl}
+                      alt={creator.displayName}
                       className="h-32"
                       sublabel={`${creator.city} · ${creator.category}`}
                     >
@@ -349,6 +354,7 @@ export default function DiscoverPage() {
                         <Avatar
                           name={creator.displayName}
                           artVariant={creator.artVariant}
+                          imageUrl={creator.avatarUrl}
                           isLive={creator.isLive}
                           verified={creator.verified}
                         />

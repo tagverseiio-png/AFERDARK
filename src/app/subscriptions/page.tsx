@@ -118,6 +118,7 @@ export default function SubscriptionsPage() {
                     <Avatar
                       name={sub.creatorName}
                       artVariant={sub.creatorArt}
+                      imageUrl={sub.creatorAvatarUrl}
                       verified
                     />
                     <div>
@@ -214,6 +215,8 @@ export default function SubscriptionsPage() {
             >
               <EditorialMedia
                 variant={post.artVariant}
+                imageUrl={post.imageUrl}
+                alt={post.title}
                 className="h-32"
                 sublabel={post.creatorName}
               />

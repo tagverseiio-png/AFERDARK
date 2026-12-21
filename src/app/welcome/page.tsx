@@ -191,6 +191,8 @@ export default function WelcomePage() {
             <div className="surface-card rounded-3xl p-4 shadow-2xl">
               <EditorialMedia
                 variant="obsidian-gold"
+                imageUrl={CREATORS[0].coverUrl}
+                alt={CREATORS[0].displayName}
                 className="h-80 sm:h-96 rounded-2xl"
                 sublabel="Mumbai · Fashion & Editorial"
                 label="Aanya Deshmukh"
@@ -272,6 +274,8 @@ export default function WelcomePage() {
               >
                 <EditorialMedia
                   variant={creator.artVariant}
+                  imageUrl={creator.coverUrl}
+                  alt={creator.displayName}
                   className="h-44"
                   sublabel={`${creator.city} · ${creator.category}`}
                 />
@@ -281,6 +285,7 @@ export default function WelcomePage() {
                       <Avatar
                         name={creator.displayName}
                         artVariant={creator.artVariant}
+                        imageUrl={creator.avatarUrl}
                         verified={creator.verified}
                       />
                       <div>

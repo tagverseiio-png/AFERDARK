@@ -62,6 +62,8 @@ export default function LivePage() {
         <div className="lg:col-span-8 relative">
           <EditorialMedia
             variant={liveNow.artVariant}
+            imageUrl={liveNow.coverUrl}
+            alt={liveNow.title}
             className="aspect-video w-full h-full min-h-[300px]"
             sublabel={`${liveNow.city} · ${liveNow.category}`}
             label={liveNow.title}

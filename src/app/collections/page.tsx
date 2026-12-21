@@ -281,6 +281,8 @@ export default function CollectionsPage() {
                 >
                   <EditorialMedia
                     variant={post.artVariant}
+                    imageUrl={post.imageUrl}
+                    alt={post.title}
                     className="h-36"
                     sublabel={post.creatorName}
                   />
@@ -313,6 +315,7 @@ export default function CollectionsPage() {
                     <Avatar
                       name={creator.displayName}
                       artVariant={creator.artVariant}
+                      imageUrl={creator.avatarUrl}
                       verified={creator.verified}
                     />
                     <div className="min-w-0">
